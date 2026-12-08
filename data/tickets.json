@@ -1,0 +1,239 @@
+[
+  {
+    "id": "NS-2144",
+    "createdAt": "2026-12-08T08:24:42.729Z",
+    "updatedAt": "2026-12-08T08:24:42.729Z",
+    "source": "APP_CAMERA",
+    "citizenName": "Aarav Verma",
+    "rawDescription": "hi my problem is raod flooding problem\n",
+    "status": "OPEN",
+    "coordinates": [
+      77.4387,
+      23.257399999999997
+    ],
+    "depotCoordinates": [
+      77.4368,
+      23.2269
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Report explicitly describes active road flooding which requires urgent municipal drainage intervention.",
+      "title": "Road Flooding and Waterlogging",
+      "department": "PWD_DRAINAGE",
+      "priority": "P1_HIGH",
+      "severityScore": 75,
+      "extractedLocationText": "Ashoka Garden Main Road, Bhopal",
+      "citizenImmediateAdvice": [
+        "Stay away from deep water and submerged manholes to avoid hazards.",
+        "Move your vehicle and valuable items to higher ground if possible.",
+        "Avoid walking or driving through fast-flowing water currents."
+      ],
+      "estimatedFixMinutes": 120,
+      "requiredGear": [
+        "High-capacity water pump",
+        "Drain cleaning rods",
+        "Safety cones and warning tape"
+      ],
+      "resolutionSharePrompt": "Thank you for helping us keep Bhopal safe. We will notify you once the water is cleared!"
+    }
+  },
+  {
+    "id": "NS-5700",
+    "createdAt": "2026-12-08T07:37:34.142Z",
+    "updatedAt": "2026-12-08T07:37:34.142Z",
+    "source": "WHATSAPP_BOT",
+    "citizenName": "WhatsApp Citizen",
+    "citizenPhone": "+91 98260 11223",
+    "rawDescription": "Overflowing garbage dump blocking MP Nagar Zone 2 road near coaching center. Urgent cleanup needed.",
+    "status": "OPEN",
+    "coordinates": [
+      77.43379999999999,
+      23.232699999999998
+    ],
+    "depotCoordinates": [
+      77.4335,
+      23.2332
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "The report highlights an overflowing garbage dump blocking a public road near a coaching center in MP Nagar Zone 2, which poses a serious sanitation and hygiene hazard.",
+      "title": "Overflowing Garbage Blocking MP Nagar Zone 2 Road",
+      "department": "SANITATION_NAGAR_NIGAM",
+      "priority": "P1_HIGH",
+      "severityScore": 75,
+      "extractedLocationText": "MP Nagar Zone 2 near coaching center, Bhopal",
+      "citizenImmediateAdvice": [
+        "Keep children and pets away from the waste pile to avoid health risks.",
+        "Avoid parking vehicles near the dumped waste to allow clear access for municipal trucks.",
+        "Do not attempt to burn the garbage as it releases toxic fumes."
+      ],
+      "estimatedFixMinutes": 60,
+      "requiredGear": [
+        "Compactor truck",
+        "JCB loader",
+        "PPE kits",
+        "Brooms",
+        "Disinfectant spray"
+      ],
+      "resolutionSharePrompt": "Your report has helped keep MP Nagar clean and safe! Share this quick cleanup success with your neighbours to encourage responsible waste disposal."
+    }
+  },
+  {
+    "id": "NS-2604",
+    "createdAt": "2026-12-08T06:41:25.670Z",
+    "updatedAt": "2026-12-08T06:42:10.215Z",
+    "source": "SAMPLE_CASE",
+    "citizenName": "Aarav Verma",
+    "rawDescription": "Urgent! An overhead 11kV street wire just snapped near Ashoka Garden Main Road and is sparking right above a flooded waterlogged puddle outside the medical store.",
+    "status": "RESOLVED",
+    "coordinates": [
+      77.4387,
+      23.257399999999997
+    ],
+    "depotCoordinates": [
+      77.4328,
+      23.2545
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Live snapped 11kV wire sparking over standing water poses an immediate electrocution and public safety hazard.",
+      "title": "Snapped 11kV Live Wire Sparking Above Water Puddle",
+      "department": "ELECTRICITY_BOARD",
+      "priority": "P0_CRITICAL",
+      "severityScore": 98,
+      "extractedLocationText": "Outside medical store, Ashoka Garden Main Road, Bhopal",
+      "citizenImmediateAdvice": [
+        "Stay at least 10 meters (33 feet) away from the live wire and avoid stepping into any connected water puddle.",
+        "Do not attempt to move the wire with sticks or any objects, as wet surfaces conduct deadly electric currents.",
+        "Alert surrounding pedestrians and shopkeepers to avoid passing through the cordoned zone immediately."
+      ],
+      "estimatedFixMinutes": 45,
+      "requiredGear": [
+        "High-voltage 11kV insulated rubber gloves and dielectric boots",
+        "Telescopic insulated hot stick",
+        "Line tester and earthing rod set",
+        "Conductor jointing sleeves and hydraulic crimping tool",
+        "Reflective caution cones and hazard barricade tape"
+      ],
+      "resolutionSharePrompt": "Electricity Board quick-response team has safely isolated the feeder line and repaired the snapped wire at Ashoka Garden Main Road. Normal power and safety restored!"
+    },
+    "assignedWorker": "Ramesh Verma (Line Crew #4)",
+    "assignedWorkerId": "CREW-EL-04"
+  },
+  {
+    "id": "NS-1511",
+    "createdAt": "2026-12-08T06:29:53.091Z",
+    "updatedAt": "2026-12-08T06:30:30.773Z",
+    "source": "SAMPLE_CASE",
+    "citizenName": "Aarav Verma",
+    "rawDescription": "Urgent! An overhead 11kV street wire just snapped near Ashoka Garden Main Road and is sparking right above a flooded waterlogged puddle outside the medical store.",
+    "status": "RESOLVED",
+    "coordinates": [
+      77.4326,
+      23.2455
+    ],
+    "depotCoordinates": [
+      77.4328,
+      23.2545
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Auto-verified via resilient fallback (Gemini rate/network limit).",
+      "title": "Exposed Live Wire Over Waterlogged Road",
+      "department": "ELECTRICITY_BOARD",
+      "priority": "P0_CRITICAL",
+      "severityScore": 95,
+      "extractedLocationText": "Road and is sparking right above a flooded waterlogged puddle outside the medical store",
+      "citizenImmediateAdvice": [
+        "Keep everyone at least 10 meters away from standing water and the pole.",
+        "Warn nearby shopkeepers and isolate colony feeder switch only if safely accessible."
+      ],
+      "estimatedFixMinutes": 35,
+      "requiredGear": [
+        "Insulated Hot-Stick",
+        "Line Shutoff Key",
+        "Safety Cones"
+      ],
+      "resolutionSharePrompt": "Issue resolved! Help keep your colony safe—report future issues in 10 seconds or share Nagar-Sync with neighbors."
+    },
+    "assignedWorker": "Ramesh Verma (Line Crew #4)",
+    "assignedWorkerId": "CREW-EL-04"
+  },
+  {
+    "id": "NS-1042",
+    "createdAt": "2026-12-08T06:05:40.597Z",
+    "updatedAt": "2026-12-08T08:26:23.851Z",
+    "source": "WHATSAPP_BOT",
+    "citizenName": "Priya Sharma",
+    "citizenPhone": "+91 98260 44120",
+    "rawDescription": "Overflowing garbage bin outside DB Mall bus stop blocking half the lane and attracting stray cattle.",
+    "status": "RESOLVED",
+    "assignedWorker": "Imran Khan (Rapid Van #2)",
+    "assignedWorkerId": "CREW-SN-02",
+    "coordinates": [
+      77.4299,
+      23.2339
+    ],
+    "depotCoordinates": [
+      77.4335,
+      23.2332
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Overflowing municipal waste bin spilling onto active carriageway.",
+      "title": "Overflowing Waste Bin Blocking Bus Lane",
+      "department": "SANITATION_NAGAR_NIGAM",
+      "priority": "P1_HIGH",
+      "severityScore": 74,
+      "extractedLocationText": "DB City Mall Bus Stop, MP Nagar, Bhopal",
+      "citizenImmediateAdvice": [
+        "Avoid standing downwind of the spill or letting children near the curb.",
+        "Alert nearby shopkeepers not to burn the waste—rapid compactor van is dispatched."
+      ],
+      "estimatedFixMinutes": 35,
+      "requiredGear": [
+        "Compactor Truck",
+        "Heavy-Duty Gloves",
+        "Bleaching Powder"
+      ],
+      "resolutionSharePrompt": "Sanitation team cleared DB Mall Bus Stop! Help keep Bhopal clean—report issues in 10 seconds with Nagar-Sync."
+    }
+  },
+  {
+    "id": "NS-1041",
+    "createdAt": "2026-12-08T05:37:40.597Z",
+    "updatedAt": "2026-12-08T06:11:40.597Z",
+    "source": "APP_CAMERA",
+    "citizenName": "Ankit Tiwari",
+    "rawDescription": "Choked storm drain near Kolar Road turning causing knee-deep waterlogging after rain.",
+    "status": "OPEN",
+    "coordinates": [
+      77.4192,
+      23.2087
+    ],
+    "depotCoordinates": [
+      77.4368,
+      23.2269
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Blocked storm-water grate with stagnant road flooding visible.",
+      "title": "Choked Storm Drain & Road Waterlogging",
+      "department": "PWD_DRAINAGE",
+      "priority": "P1_HIGH",
+      "severityScore": 81,
+      "extractedLocationText": "Kolar Road Crossing, Bhopal",
+      "citizenImmediateAdvice": [
+        "Do not drive two-wheelers through the submerged curb—open manhole risk.",
+        "Divert pedestrians onto the raised footpath until pump unit arrives."
+      ],
+      "estimatedFixMinutes": 50,
+      "requiredGear": [
+        "Suction Pump",
+        "Drain Desilting Rod",
+        "Reflective Barricades"
+      ],
+      "resolutionSharePrompt": "PWD cleared the Kolar Road storm drain! Share Nagar-Sync with your colony WhatsApp group."
+    }
+  }
+]
