@@ -70,6 +70,36 @@ function isConversationalOnly(
   return !civicKeywords.test(trimmed);
 }
 
+function conversationalFallback(description: string): string {
+  const lower = description.toLowerCase();
+  if (
+    lower.includes("power line") ||
+    lower.includes("fallen line") ||
+    lower.includes("wire") ||
+    lower.includes("electric") ||
+    lower.includes("shock")
+  ) {
+    return [
+      "Immediate safety steps for a fallen power line:",
+      "1. Stay at least 10 meters (30 ft) away—treat every downed cable as energized even if it is not sparking.",
+      "2. Keep clear of standing water, wet pavement, metal fences, or poles nearby.",
+      "3. Warn pedestrians and vehicles not to approach or drive over the wire.",
+      "4. Call MPEB Emergency (1912) or share the exact Bhopal landmark here (or upload a photo) so Curance can dispatch a P0 Electricity Board crew.",
+    ].join("\n");
+  }
+  if (
+    lower.includes("close the loop") ||
+    lower.includes("how does curance") ||
+    lower.includes("how it works")
+  ) {
+    return "Curance closes the civic dispatch loop in four stages: 01 Street Intake (web camera, voice, or WhatsApp) → 02 Multimodal AI Triage (severity scoring & department routing) → 03 3D Bhopal Command Twin dispatch with live OSRM crew routing → 04 Field crew resolution with instant citizen verification.";
+  }
+  if (GREETING_PATTERNS.test(description.trim())) {
+    return "Hello! I'm Curance AI — your conversational assistant and Bhopal civic first-responder. Ask a safety question, speak into your mic, or describe any street hazard with a photo.";
+  }
+  return "I'm Curance AI. You can ask safety or civic questions, describe a Bhopal street hazard with a landmark, or attach a photo/voice note for immediate triage.";
+}
+
 function heuristicFallback(description: string, reason: string): GeminiAnalysis {
   const lower = description.toLowerCase();
   let department: Department = "PWD_DRAINAGE";
@@ -219,7 +249,7 @@ export async function interactWithAssistant(params: {
       responseType: conversationalHint ? "CHAT" : "INCIDENT",
       transcript: hasAudio ? "Voice message received." : undefined,
       assistantMessage: conversationalHint
-        ? "Hello! I'm Curance AI. Describe any street hazard and location—or attach a photo—and I'll guide you safely."
+        ? conversationalFallback(params.description)
         : "Triaged locally—safety steps and crew routing are ready.",
       analysis: conversationalHint
         ? undefined
@@ -367,8 +397,7 @@ export async function interactWithAssistant(params: {
   if (conversationalHint) {
     return {
       responseType: "CHAT",
-      assistantMessage:
-        "Hello! I'm Curance AI. You can chat with me directly or report any Bhopal civic hazard via text, voice, or camera.",
+      assistantMessage: conversationalFallback(params.description),
       usedFallback: true,
       model: "Curance AI",
     };

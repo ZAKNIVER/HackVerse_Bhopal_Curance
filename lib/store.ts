@@ -168,8 +168,9 @@ export async function getTickets(): Promise<CivicTicket[]> {
     if (!error && data) {
       if (data.length === 0) {
         const seeded = createSeedTickets();
-        await admin.from("reports").insert(seeded.map(toRow));
-        return seeded;
+        const { error: seedError } = await admin.from("reports").insert(seeded.map(toRow));
+        if (!seedError) return seeded;
+        return getLocalTickets();
       }
       return (data as SupabaseReportRow[]).map(fromRow);
     }

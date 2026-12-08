@@ -1,5 +1,162 @@
 [
   {
+    "id": "NS-9590",
+    "createdAt": "2026-12-08T15:04:16.411Z",
+    "updatedAt": "2026-12-08T15:04:39.757Z",
+    "source": "SAMPLE_CASE",
+    "citizenName": "Aarav Verma",
+    "rawDescription": "Urgent! An overhead 11kV street wire just snapped near Ashoka Garden Main Road and is sparking right above a flooded waterlogged puddle outside the medical store.",
+    "status": "RESOLVED",
+    "coordinates": [
+      77.438,
+      23.2578
+    ],
+    "depotCoordinates": [
+      77.4328,
+      23.2545
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Verified via Curance AI resilient triage.",
+      "title": "Exposed Live Wire Over Waterlogged Road",
+      "department": "ELECTRICITY_BOARD",
+      "priority": "P0_CRITICAL",
+      "severityScore": 95,
+      "extractedLocationText": "Ashoka Garden Main Road and is sparking right",
+      "citizenImmediateAdvice": [
+        "Keep everyone at least 10 meters away from standing water and the pole.",
+        "Warn nearby shopkeepers and isolate colony feeder switch only if safely accessible."
+      ],
+      "estimatedFixMinutes": 35,
+      "requiredGear": [
+        "Insulated Hot-Stick",
+        "Line Shutoff Key",
+        "Safety Cones"
+      ],
+      "resolutionSharePrompt": "Issue resolved by Curance crew! Share Curance with your colony to report hazards in seconds."
+    },
+    "assignedWorker": "Ramesh Verma (Line Crew #4)",
+    "assignedWorkerId": "CREW-EL-04"
+  },
+  {
+    "id": "NS-6589",
+    "createdAt": "2026-12-08T14:59:57.816Z",
+    "updatedAt": "2026-12-08T14:59:57.816Z",
+    "source": "WHATSAPP_BOT",
+    "citizenName": "WhatsApp Citizen",
+    "citizenPhone": "+91 98260 11223",
+    "rawDescription": "URGENT! Overhead wire snapped and sparking over waterlogged road at Ashoka Garden Main Road, Bhopal. Please help!",
+    "status": "OPEN",
+    "coordinates": [
+      77.438,
+      23.2578
+    ],
+    "depotCoordinates": [
+      77.4328,
+      23.2545
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Live sparking electrical wire combined with waterlogging presents an immediate, life-threatening electrocution hazard.",
+      "title": "Sparking Overhead Wire in Waterlogged Street",
+      "department": "ELECTRICITY_BOARD",
+      "priority": "P0_CRITICAL",
+      "severityScore": 95,
+      "extractedLocationText": "Ashoka Garden Main Road, Bhopal",
+      "citizenImmediateAdvice": [
+        "Stay at least 30 feet away from the snapped wire and the standing water.",
+        "Warn pedestrians and vehicles to avoid entering the waterlogged area.",
+        "Do not attempt to move or touch any cables."
+      ],
+      "estimatedFixMinutes": 45,
+      "requiredGear": [
+        "Insulated gloves",
+        "Rubber boots",
+        "Voltage detector",
+        "Barricade tape",
+        "Insulated pole"
+      ],
+      "resolutionSharePrompt": "Your incident has been registered under ticket #EB-AG-8842. We will notify you once power is safely cut and repairs are completed."
+    }
+  },
+  {
+    "id": "NS-3735",
+    "createdAt": "2026-12-08T14:59:00.247Z",
+    "updatedAt": "2026-12-08T14:59:00.247Z",
+    "source": "SAMPLE_CASE",
+    "citizenName": "Aarav Verma",
+    "rawDescription": "Urgent! An overhead 11kV street wire just snapped near Ashoka Garden Main Road and is sparking right above a flooded waterlogged puddle outside the medical store.",
+    "status": "OPEN",
+    "coordinates": [
+      77.438,
+      23.2578
+    ],
+    "depotCoordinates": [
+      77.4328,
+      23.2545
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "Verified via Curance AI resilient triage.",
+      "title": "Exposed Live Wire Over Waterlogged Road",
+      "department": "ELECTRICITY_BOARD",
+      "priority": "P0_CRITICAL",
+      "severityScore": 95,
+      "extractedLocationText": "Ashoka Garden Main Road and is sparking right",
+      "citizenImmediateAdvice": [
+        "Keep everyone at least 10 meters away from standing water and the pole.",
+        "Warn nearby shopkeepers and isolate colony feeder switch only if safely accessible."
+      ],
+      "estimatedFixMinutes": 35,
+      "requiredGear": [
+        "Insulated Hot-Stick",
+        "Line Shutoff Key",
+        "Safety Cones"
+      ],
+      "resolutionSharePrompt": "Issue resolved by Curance crew! Share Curance with your colony to report hazards in seconds."
+    }
+  },
+  {
+    "id": "NS-8538",
+    "createdAt": "2026-12-08T14:58:05.879Z",
+    "updatedAt": "2026-12-08T14:58:05.879Z",
+    "source": "SAMPLE_CASE",
+    "citizenName": "Aarav Verma",
+    "rawDescription": "Urgent! An overhead 11kV street wire just snapped near Ashoka Garden Main Road and is sparking right above a flooded waterlogged puddle outside the medical store.",
+    "status": "OPEN",
+    "coordinates": [
+      77.438,
+      23.2578
+    ],
+    "depotCoordinates": [
+      77.4328,
+      23.2545
+    ],
+    "analysis": {
+      "isVerifiedIssue": true,
+      "verificationReason": "High risk of electrocution due to a snapped high-voltage wire directly over a flooded waterlogged street near a public medical store.",
+      "title": "Snapped 11kV Live Wire in Waterlogged Street",
+      "department": "ELECTRICITY_BOARD",
+      "priority": "P0_CRITICAL",
+      "severityScore": 98,
+      "extractedLocationText": "Ashoka Garden Main Road, Bhopal",
+      "citizenImmediateAdvice": [
+        "Stay at least 30 feet away from the snapped wire and the flooded puddle.",
+        "Do not attempt to walk through or drive a vehicle through the waterlogged area as it may be electrified.",
+        "Keep children, pets, and bystanders away from the danger zone until the utility crew arrives."
+      ],
+      "estimatedFixMinutes": 60,
+      "requiredGear": [
+        "Insulated Rubber Gloves",
+        "Voltage Detector",
+        "Hot Stick",
+        "Barricade Tape",
+        "Arc Flash Suit"
+      ],
+      "resolutionSharePrompt": "Your incident has been logged with Priority P0 Critical. You will receive real-time updates as the Electricity Board team resolves the sparking wire."
+    }
+  },
+  {
     "id": "NS-2144",
     "createdAt": "2026-12-08T08:24:42.729Z",
     "updatedAt": "2026-12-08T08:24:42.729Z",
@@ -162,7 +319,7 @@
   {
     "id": "NS-1042",
     "createdAt": "2026-12-08T06:05:40.597Z",
-    "updatedAt": "2026-12-08T08:26:23.851Z",
+    "updatedAt": "2026-12-08T14:59:20.463Z",
     "source": "WHATSAPP_BOT",
     "citizenName": "Priya Sharma",
     "citizenPhone": "+91 98260 44120",
@@ -202,11 +359,11 @@
   {
     "id": "NS-1041",
     "createdAt": "2026-12-08T05:37:40.597Z",
-    "updatedAt": "2026-12-08T06:11:40.597Z",
+    "updatedAt": "2026-12-08T14:59:17.582Z",
     "source": "APP_CAMERA",
     "citizenName": "Ankit Tiwari",
     "rawDescription": "Choked storm drain near Kolar Road turning causing knee-deep waterlogging after rain.",
-    "status": "OPEN",
+    "status": "ASSIGNED",
     "coordinates": [
       77.4192,
       23.2087
@@ -234,6 +391,8 @@
         "Reflective Barricades"
       ],
       "resolutionSharePrompt": "PWD cleared the Kolar Road storm drain! Share Nagar-Sync with your colony WhatsApp group."
-    }
+    },
+    "assignedWorker": "Suresh Patel (Pump Unit #7)",
+    "assignedWorkerId": "CREW-PW-07"
   }
 ]

@@ -1,80 +1,73 @@
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
+@theme inline {
+  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --font-syne: var(--font-syne), "Syne", sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --gallery-canvas: #ffffff;
+  --gallery-paper: #f8f7f4;
+  --gallery-ink: #0e0e0e;
+  --gallery-muted: #787570;
+  --gallery-hairline: rgba(14, 14, 14, 0.14);
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background-color: #0A0A0A;
-    color: #F4F3EE;
+    background-color: #ffffff;
+    color: #0e0e0e;
   }
+
   body {
-    background-color: #0A0A0A;
-    color: #F4F3EE;
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #0e0e0e;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 }
 
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-index {
+  font-family: var(--font-syne), sans-serif;
+}
+
 .font-mono-sys {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@keyframes tickerScroll {
-  0% {
-    transform: translateX(0%);
+@keyframes sealSpin {
+  from {
+    transform: rotate(0deg);
   }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-ticker {
-  display: flex;
-  width: max-content;
-  animation: tickerScroll 28s linear infinite;
-}
-
-.animate-ticker:hover {
-  animation-play-state: paused;
-}
-
-@keyframes revealUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+  to {
+    transform: rotate(360deg);
   }
 }
 
-.animate-reveal-1 {
-  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.animate-reveal-2 {
-  opacity: 0;
-  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
-}
-.animate-reveal-3 {
-  opacity: 0;
-  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
-}
-.animate-reveal-4 {
-  opacity: 0;
-  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+.animate-seal-spin {
+  animation: sealSpin 22s linear infinite;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #f8f7f4;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #2A2A28;
+  background: rgba(14, 14, 14, 0.22);
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF4500;
+  background: #0e0e0e;
 }

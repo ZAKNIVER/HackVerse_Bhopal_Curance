@@ -76,47 +76,47 @@ export default function WhatsAppModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="flex w-full max-w-md flex-col overflow-hidden rounded-none border border-[rgba(244,243,238,0.2)] bg-[#0A0A0A] text-[#F4F3EE]">
-        <div className="flex items-center justify-between border-b border-[rgba(244,243,238,0.14)] px-4 py-3.5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E0E0E]/45 backdrop-blur-xs p-4">
+      <div className="flex w-full max-w-md flex-col overflow-hidden rounded-none border border-[rgba(14,14,14,0.22)] bg-[#FFFFFF] text-[#0E0E0E] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[rgba(14,14,14,0.14)] bg-[#F8F7F4] px-4 py-3.5">
           <div>
-            <div className="font-mono-sys text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F3EE]">
+            <div className="font-mono-sys text-xs font-medium uppercase tracking-[0.16em] text-[#0E0E0E]">
               CURANCE // WHATSAPP BOT
             </div>
-            <div className="font-mono-sys text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
+            <div className="font-mono-sys text-[10px] uppercase tracking-[0.14em] text-[#787570]">
               TWILIO WEBHOOK + CURANCE AI
             </div>
           </div>
           <button
             onClick={onClose}
-            className="border border-[rgba(244,243,238,0.14)] p-1.5 text-[#A1A1AA] hover:border-[#FF4500] hover:text-[#FF4500] cursor-pointer"
+            className="border border-[rgba(14,14,14,0.18)] bg-[#FFFFFF] p-1.5 text-[#0E0E0E] hover:bg-[#0E0E0E] hover:text-[#FFFFFF] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex max-h-[340px] min-h-[260px] flex-col gap-3 overflow-y-auto p-4">
+        <div className="flex max-h-[340px] min-h-[260px] flex-col gap-3 overflow-y-auto bg-[#FFFFFF] p-4">
           {messages.map((m, idx) => (
             <div
               key={idx}
               className={`max-w-[88%] whitespace-pre-wrap border px-3.5 py-2.5 text-xs leading-relaxed ${
                 m.sender === "user"
-                  ? "self-end border-[#FF4500] bg-[#FF4500] text-white"
-                  : "self-start border-[rgba(244,243,238,0.14)] bg-[#111111] text-[#F4F3EE]"
+                  ? "self-end border-[#0E0E0E] bg-[#0E0E0E] text-[#FFFFFF]"
+                  : "self-start border-[rgba(14,14,14,0.14)] bg-[#F8F7F4] text-[#0E0E0E]"
               }`}
             >
               {m.text}
             </div>
           ))}
           {sending && (
-            <div className="font-mono-sys self-start border border-[rgba(244,243,238,0.14)] bg-[#111111] px-3.5 py-2 text-xs uppercase text-[#FF4500]">
+            <div className="font-mono-sys self-start border border-[rgba(14,14,14,0.14)] bg-[#F8F7F4] px-3.5 py-2 text-xs uppercase text-[#B45309]">
               ROUTING VIA CURANCE AI...
             </div>
           )}
         </div>
 
-        <div className="border-t border-[rgba(244,243,238,0.14)] bg-[#0E0E0E] px-4 py-3">
-          <div className="font-mono-sys mb-2 text-[10px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+        <div className="border-t border-[rgba(14,14,14,0.14)] bg-[#F8F7F4] px-4 py-3">
+          <div className="font-mono-sys mb-2 text-[10px] uppercase tracking-[0.16em] text-[#787570]">
             SIMULATE INCOMING WHATSAPP
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -125,7 +125,7 @@ export default function WhatsAppModal({
                 key={s.id}
                 disabled={sending}
                 onClick={() => sendWhatsApp(s.whatsappText)}
-                className="font-mono-sys border border-[rgba(244,243,238,0.2)] bg-[#0A0A0A] px-2.5 py-1 text-[11px] uppercase text-[#F4F3EE] hover:border-[#FF4500] hover:text-[#FF4500] disabled:opacity-50 cursor-pointer"
+                className="font-mono-sys border border-[rgba(14,14,14,0.18)] bg-[#FFFFFF] px-2.5 py-1 text-[11px] uppercase text-[#0E0E0E] transition-colors hover:bg-[#0E0E0E] hover:text-[#FFFFFF] disabled:opacity-50 cursor-pointer"
               >
                 {s.badge}
               </button>
@@ -138,18 +138,18 @@ export default function WhatsAppModal({
             e.preventDefault();
             sendWhatsApp(input);
           }}
-          className="flex items-center border-t border-[rgba(244,243,238,0.14)]"
+          className="flex items-center border-t border-[rgba(14,14,14,0.14)] bg-[#FFFFFF]"
         >
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type WhatsApp civic report..."
-            className="flex-1 bg-[#0A0A0A] px-4 py-3 text-xs text-[#F4F3EE] placeholder-[#A1A1AA] outline-none"
+            className="flex-1 bg-[#FFFFFF] px-4 py-3 text-xs text-[#0E0E0E] placeholder-[#787570] outline-none"
           />
           <button
             type="submit"
             disabled={sending || !input.trim()}
-            className="flex h-full items-center justify-center border-l border-[rgba(244,243,238,0.14)] bg-[#F4F3EE] px-4 py-3 text-[#0A0A0A] hover:bg-[#FF4500] hover:text-white disabled:opacity-40 cursor-pointer"
+            className="flex h-full items-center justify-center border-l border-[rgba(14,14,14,0.14)] bg-[#0E0E0E] px-4 py-3 text-[#FFFFFF] hover:bg-[#262626] disabled:opacity-40 cursor-pointer"
           >
             <Send className="h-3.5 w-3.5" />
           </button>

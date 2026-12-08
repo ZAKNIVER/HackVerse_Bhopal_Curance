@@ -65,7 +65,7 @@ export default function GodsEyeMap({
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: "https://tiles.openfreemap.org/styles/liberty",
+      style: "https://tiles.openfreemap.org/styles/positron",
       center: [77.4326, 23.2335],
       zoom: 14.5,
       pitch: 58,
@@ -99,11 +99,11 @@ export default function GodsEyeMap({
                 ["linear"],
                 ["coalesce", ["get", "render_height"], ["get", "height"], 12],
                 0,
-                "#D8D5CE",
+                "#ECEAE4",
                 25,
-                "#B8B4AC",
+                "#DCD9D0",
                 60,
-                "#8A8A84",
+                "#C2BEB4",
               ],
               "fill-extrusion-height": [
                 "coalesce",
@@ -116,7 +116,7 @@ export default function GodsEyeMap({
                 ["get", "render_min_height"],
                 0,
               ],
-              "fill-extrusion-opacity": 0.85,
+              "fill-extrusion-opacity": 0.9,
             },
           });
         } catch {
@@ -137,9 +137,9 @@ export default function GodsEyeMap({
         type: "line",
         source: "dispatch-route",
         paint: {
-          "line-color": "#FF4500",
-          "line-width": 8,
-          "line-opacity": 0.22,
+          "line-color": "#B45309",
+          "line-width": 7,
+          "line-opacity": 0.18,
         },
       });
 
@@ -148,8 +148,8 @@ export default function GodsEyeMap({
         type: "line",
         source: "dispatch-route",
         paint: {
-          "line-color": "#FF4500",
-          "line-width": 4,
+          "line-color": "#0E0E0E",
+          "line-width": 3,
           "line-dasharray": [2, 1.2],
         },
       });
@@ -157,7 +157,7 @@ export default function GodsEyeMap({
       BHOPAL_MICRO_LOCATIONS.forEach((loc) => {
         const pill = document.createElement("div");
         pill.className =
-          "pointer-events-auto cursor-pointer border border-[#0A0A0A] bg-[#0A0A0A] px-1.5 py-0.5 text-[10px] font-semibold text-[#F4F3EE] shadow";
+          "pointer-events-auto cursor-pointer border border-[rgba(14,14,14,0.22)] bg-[#FFFFFF]/95 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#0E0E0E] shadow-sm";
         pill.textContent = loc.name;
         pill.addEventListener("click", () => {
           map.flyTo({
@@ -195,25 +195,26 @@ export default function GodsEyeMap({
     tickets.forEach((ticket) => {
       const isSelected = selectedTicket?.id === ticket.id;
       const isResolved = ticket.status === "RESOLVED";
+      const isAssigned = ticket.status === "ASSIGNED";
       const color = isResolved
-        ? "#22C55E"
+        ? "#15803D"
+        : isAssigned
+        ? "#B45309"
         : ticket.analysis.priority === "P0_CRITICAL"
-        ? "#FF4500"
-        : "#0A0A0A";
+        ? "#C81E1E"
+        : "#0E0E0E";
 
       const el = document.createElement("button");
       el.type = "button";
       el.className = "group relative flex items-center justify-center cursor-pointer";
-      el.style.width = isSelected ? "22px" : "16px";
-      el.style.height = isSelected ? "22px" : "16px";
+      el.style.width = isSelected ? "20px" : "15px";
+      el.style.height = isSelected ? "20px" : "15px";
 
       el.innerHTML = `
-        <span style="position:absolute;inset:-6px;background:${color};opacity:${
-        isResolved ? "0.2" : "0.35"
-      };animation:${
-        isResolved ? "none" : "ping 1.8s cubic-bezier(0,0,0.2,1) infinite"
+        <span style="position:absolute;inset:-5px;border:1px solid ${color};opacity:${
+        isResolved ? "0.2" : "0.45"
       };"></span>
-        <span style="position:relative;width:100%;height:100%;background:${color};border:2px solid #F4F3EE;box-shadow:0 3px 10px rgba(0,0,0,0.4);"></span>
+        <span style="position:relative;width:100%;height:100%;background:${color};border:2px solid #FFFFFF;box-shadow:0 2px 8px rgba(14,14,14,0.28);"></span>
       `;
 
       el.addEventListener("click", () => {
@@ -224,9 +225,9 @@ export default function GodsEyeMap({
         .setLngLat(ticket.coordinates)
         .setPopup(
           new maplibregl.Popup({ offset: 16, closeButton: false }).setHTML(
-            `<div style="background:#0A0A0A;color:#F4F3EE;padding:8px 10px;font-size:11px;border:1px solid rgba(244,243,238,0.2);">
-              <strong>${ticket.id}</strong> // ${ticket.analysis.title}<br/>
-              <span style="color:#A1A1AA;">${ticket.analysis.extractedLocationText}</span>
+            `<div style="background:#FFFFFF;color:#0E0E0E;padding:10px 12px;font-size:11px;border:1px solid rgba(14,14,14,0.2);">
+              <strong style="font-family:monospace;">${ticket.id}</strong> — ${ticket.analysis.title}<br/>
+              <span style="color:#787570;font-size:10px;">${ticket.analysis.extractedLocationText}</span>
             </div>`
           )
         )
@@ -298,17 +299,17 @@ export default function GodsEyeMap({
 
   return (
     <div
-      className={`relative flex w-full flex-col overflow-hidden rounded-none border border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] ${
+      className={`relative flex w-full flex-col overflow-hidden rounded-none border border-[rgba(14,14,14,0.14)] bg-[#F8F7F4] ${
         tall ? "h-[540px]" : "h-[380px]"
       }`}
     >
-      <div className="z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <span className="font-mono-sys text-xs uppercase tracking-[0.14em] text-[#FF4500]">
+      <div className="z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(14,14,14,0.14)] bg-[#FFFFFF] px-4 py-2.5">
+        <div className="flex items-center gap-2.5">
+          <span className="font-mono-sys text-[11px] uppercase tracking-[0.16em] text-[#0E0E0E]">
             MAPLIBRE 3D // BHOPAL &amp; MP NAGAR
           </span>
           {routeMode !== "none" && (
-            <span className="font-mono-sys border border-[rgba(244,243,238,0.2)] px-2 py-0.5 text-[10px] text-[#F4F3EE]">
+            <span className="font-mono-sys border border-[rgba(14,14,14,0.18)] bg-[#F8F7F4] px-2 py-0.5 text-[10px] uppercase text-[#0E0E0E]">
               {routeMode === "osrm" ? "OSRM LIVE ROUTE" : "DIRECT ROUTE"}
             </span>
           )}
@@ -327,7 +328,7 @@ export default function GodsEyeMap({
                   duration: 900,
                 })
               }
-              className="font-mono-sys border border-[rgba(244,243,238,0.18)] bg-[#111111] px-2 py-1 text-[10px] uppercase text-[#F4F3EE] hover:border-[#FF4500] hover:text-[#FF4500] cursor-pointer"
+              className="font-mono-sys border border-[rgba(14,14,14,0.14)] bg-[#F8F7F4] px-2.5 py-1 text-[10px] uppercase text-[#0E0E0E] transition-colors hover:border-[#0E0E0E] hover:bg-[#0E0E0E] hover:text-[#FFFFFF] cursor-pointer"
             >
               {z.label}
             </button>
@@ -338,7 +339,7 @@ export default function GodsEyeMap({
       <div className="relative min-h-0 flex-1 w-full">
         <div ref={mapContainerRef} className="h-full w-full" />
         {selectedTicket && (
-          <div className="font-mono-sys pointer-events-none absolute bottom-3 left-3 z-10 border border-[rgba(244,243,238,0.2)] bg-[#0A0A0A]/90 px-3 py-1.5 text-xs text-[#F4F3EE]">
+          <div className="font-mono-sys pointer-events-none absolute bottom-3 left-3 z-10 border border-[rgba(14,14,14,0.18)] bg-[#FFFFFF]/95 px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-[#0E0E0E]">
             TARGET: {selectedTicket.analysis.extractedLocationText}
           </div>
         )}
