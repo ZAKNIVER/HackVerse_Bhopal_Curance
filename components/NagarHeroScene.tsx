@@ -4,7 +4,7 @@ import React, { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const GRID_RES = 80; // 6,400 particles
+const GRID_RES = 80;
 const GRID_SPAN = 14.0;
 
 const HOTSPOTS: Array<{ x: number; z: number; radius: number }> = [
@@ -13,7 +13,7 @@ const HOTSPOTS: Array<{ x: number; z: number; radius: number }> = [
   { x: 0.4, z: -2.6, radius: 1.5 },
 ];
 
-function ParticleTopographyField() {
+function MonochromeParticleField() {
   const pointsRef = useRef<THREE.Points>(null);
   const smoothPointer = useRef(new THREE.Vector2(99, 99));
 
@@ -24,10 +24,9 @@ function ParticleTopographyField() {
     const colors = new Float32Array(count * 3);
     const hWeights = new Float32Array(count);
 
-    const lowColor = new THREE.Color("#1E3A46");
-    const ridgeColor = new THREE.Color("#CBD5E1");
-    const mintColor = new THREE.Color("#2DD4BF");
-    const goldColor = new THREE.Color("#F5C451");
+    const lowColor = new THREE.Color("#2A2A28");
+    const ridgeColor = new THREE.Color("#F4F3EE");
+    const hotColor = new THREE.Color("#FF4500");
     const tmp = new THREE.Color();
 
     let idx = 0;
@@ -67,12 +66,9 @@ function ParticleTopographyField() {
         hWeights[idx] = hw;
 
         const norm = THREE.MathUtils.clamp((y + 1.4) / 2.6, 0, 1);
-        tmp.copy(lowColor).lerp(ridgeColor, Math.pow(norm, 1.35));
-        if (norm > 0.68) {
-          tmp.lerp(mintColor, 0.35);
-        }
+        tmp.copy(lowColor).lerp(ridgeColor, Math.pow(norm, 1.4));
         if (hw > 0.05) {
-          tmp.lerp(goldColor, THREE.MathUtils.clamp(hw * 1.45, 0, 1));
+          tmp.lerp(hotColor, THREE.MathUtils.clamp(hw * 1.45, 0, 1));
         }
 
         colors[idx * 3] = tmp.r;
@@ -153,10 +149,10 @@ function ParticleTopographyField() {
         <bufferAttribute attach="attributes-color" args={[baseColors, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.046}
+        size={0.045}
         vertexColors
         transparent
-        opacity={0.78}
+        opacity={0.72}
         sizeAttenuation
         depthWrite={false}
       />
@@ -173,7 +169,7 @@ export default function NagarHeroScene() {
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         className="h-full w-full"
       >
-        <ParticleTopographyField />
+        <MonochromeParticleField />
       </Canvas>
     </div>
   );

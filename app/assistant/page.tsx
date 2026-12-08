@@ -57,7 +57,7 @@ export default function CuranceAiAssistantPage() {
   const [messages, setMessages] = useState<ChatTurn[]>([
     {
       role: "assistant",
-      text: "Hello! I'm Curance AI — your conversational assistant and Bhopal civic first-responder. Type anything, tap Voice Record to speak directly into your mic, or attach a street photo.",
+      text: "Hello! I'm Curance AI — your conversational assistant and Bhopal civic first-responder. Type anything, tap Voice Record to speak into your mic, or attach a street photo.",
     },
   ]);
 
@@ -145,7 +145,6 @@ export default function CuranceAiAssistantPage() {
     reader.readAsDataURL(file);
   }
 
-  // Real browser MediaRecorder -> Gemini Audio multimodal (works in Chrome/Edge/Firefox on localhost!)
   async function toggleMicRecording() {
     if (recording && mediaRecorderRef.current) {
       mediaRecorderRef.current.stop();
@@ -213,7 +212,7 @@ export default function CuranceAiAssistantPage() {
     setSourceType("APP_VOICE");
 
     const historySnapshot = messages.slice(-6);
-    setMessages((prev) => [...prev, { role: "user", text: "🎤 [Voice message sent]" }]);
+    setMessages((prev) => [...prev, { role: "user", text: "[Voice message sent]" }]);
 
     try {
       const res = await fetch("/api/analyze", {
@@ -238,13 +237,10 @@ export default function CuranceAiAssistantPage() {
           if (lastUser >= 0 && updated[lastUser].role === "user") {
             updated[lastUser] = {
               ...updated[lastUser],
-              text: `🎤 "${data.transcript}"`,
+              text: `"${data.transcript}"`,
             };
           }
-          return [
-            ...updated,
-            { role: "assistant", text: data.assistantMessage },
-          ];
+          return [...updated, { role: "assistant", text: data.assistantMessage }];
         });
       } else {
         setMessages((prev) => [
@@ -271,7 +267,7 @@ export default function CuranceAiAssistantPage() {
     const text = (overrideText ?? input).trim();
     if ((!text && !imageDataUrl) || analyzing) {
       if (!analyzing) {
-        setStatusMsg("Type a message, hold/tap Voice Record, or pick a prompt.");
+        setStatusMsg("Type a message, tap Voice Record, or pick a prompt.");
       }
       return;
     }
@@ -367,41 +363,41 @@ export default function CuranceAiAssistantPage() {
   }
 
   return (
-    <div className="animate-page-in min-h-screen text-[#F4F1EA]">
+    <div className="min-h-screen bg-[#0A0A0A] text-[#F4F3EE]">
       <SiteNav />
 
-      <main className="mx-auto max-w-[1440px] px-5 py-8 lg:px-10">
-        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <main className="mx-auto max-w-[1440px] border-x border-[rgba(244,243,238,0.14)]">
+        <div className="flex flex-col justify-between gap-4 border-b border-[rgba(244,243,238,0.14)] px-6 py-8 lg:flex-row lg:items-end lg:px-10">
           <div>
-            <div className="font-mono-sys flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#2DD4BF]">
-              <span className="h-2 w-2 rounded-full bg-[#34D399]" />
+            <div className="font-mono-sys flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#FF4500]">
+              <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
               CURANCE AI // VOICE, CAMERA &amp; CHAT
             </div>
-            <h1 className="font-display mt-2 text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
+            <h1 className="mt-2.5 text-4xl font-bold uppercase tracking-[-0.04em] leading-[0.94] sm:text-5xl">
               CURANCE AI ASSISTANT.
             </h1>
           </div>
 
           <button
             onClick={resetConversation}
-            className="font-mono-sys glass-panel inline-flex items-center gap-2 self-start rounded-xl px-4 py-2 text-xs uppercase tracking-[0.12em] text-[#F4F1EA] transition-colors hover:border-[#F5C451] hover:text-[#F5C451] cursor-pointer"
+            className="font-mono-sys inline-flex items-center gap-2 self-start border border-[rgba(244,243,238,0.2)] px-4 py-2 text-xs uppercase tracking-[0.14em] text-[#D4D4D8] transition-colors hover:border-[#FF4500] hover:text-[#FF4500] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             NEW CHAT
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left 7 Cols: Glass Chat Workspace */}
-          <div className="glass-panel flex flex-col justify-between overflow-hidden rounded-2xl lg:col-span-7">
-            <div className="border-b border-white/[0.1] p-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Left 7 Cols */}
+          <div className="flex flex-col justify-between border-b border-[rgba(244,243,238,0.14)] lg:col-span-7 lg:border-b-0 lg:border-r">
+            <div className="border-b border-[rgba(244,243,238,0.14)] bg-[#0E0E0F] p-5 lg:px-8">
               <div className="mb-3 flex flex-wrap gap-2">
                 {QUICK_PROMPTS.map((q) => (
                   <button
                     key={q}
                     disabled={analyzing}
                     onClick={() => sendMessage(q)}
-                    className="rounded-lg border border-white/[0.14] bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-[#F4F1EA] transition-colors hover:border-[#F5C451] hover:text-[#F5C451] cursor-pointer disabled:opacity-50"
+                    className="border border-[rgba(244,243,238,0.2)] bg-[#141416] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] transition-colors hover:border-[#FF4500] hover:text-[#FF4500] cursor-pointer disabled:opacity-50"
                   >
                     {q}
                   </button>
@@ -414,12 +410,12 @@ export default function CuranceAiAssistantPage() {
                     key={sc.id}
                     disabled={analyzing}
                     onClick={() => sendMessage(sc.description, "SAMPLE_CASE")}
-                    className="rounded-xl border border-white/[0.12] bg-[#081116]/60 p-3 text-left transition-colors hover:border-[#F5C451] cursor-pointer disabled:opacity-50"
+                    className="border border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] p-3 text-left transition-colors hover:border-[#FF4500] cursor-pointer disabled:opacity-50"
                   >
-                    <div className="font-mono-sys text-[11px] font-bold uppercase tracking-[0.1em] text-[#F5C451]">
+                    <div className="font-mono-sys text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF4500]">
                       {sc.badge}
                     </div>
-                    <div className="mt-1 text-xs font-medium text-[#F4F1EA] leading-snug">
+                    <div className="mt-1 text-xs font-medium text-[#F4F3EE] leading-snug">
                       {sc.label}
                     </div>
                   </button>
@@ -427,19 +423,19 @@ export default function CuranceAiAssistantPage() {
               </div>
             </div>
 
-            <div className="flex h-[380px] flex-col gap-4 overflow-y-auto p-5">
+            <div className="flex h-[390px] flex-col gap-4 overflow-y-auto p-6 lg:px-8">
               {messages.map((m, idx) => (
                 <div
                   key={idx}
-                  className={`group relative max-w-[88%] rounded-2xl px-4 py-3.5 text-sm leading-relaxed ${
+                  className={`group relative max-w-[88%] border px-4 py-3.5 text-sm leading-relaxed ${
                     m.role === "user"
-                      ? "self-end bg-[#F5C451] font-medium text-[#081116]"
-                      : "self-start border border-white/[0.12] bg-white/[0.06] text-[#F4F1EA]"
+                      ? "self-end border-[#F4F3EE] bg-[#F4F3EE] text-[#0A0A0A]"
+                      : "self-start border-[rgba(244,243,238,0.18)] bg-[#121214] text-[#F4F3EE]"
                   }`}
                 >
                   {m.role === "assistant" && (
                     <div className="mb-1.5 flex items-center justify-between gap-4">
-                      <span className="font-mono-sys inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#2DD4BF]">
+                      <span className="font-mono-sys inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4500]">
                         <Sparkles className="h-3 w-3" />
                         CURANCE AI
                       </span>
@@ -450,11 +446,11 @@ export default function CuranceAiAssistantPage() {
                           setCopiedIdx(idx);
                           setTimeout(() => setCopiedIdx(null), 1500);
                         }}
-                        className="text-[#94A3B8] opacity-0 transition-opacity group-hover:opacity-100 hover:text-[#F4F1EA] cursor-pointer"
+                        className="text-[#A1A1AA] opacity-0 transition-opacity group-hover:opacity-100 hover:text-[#F4F3EE] cursor-pointer"
                         title="Copy reply"
                       >
                         {copiedIdx === idx ? (
-                          <Check className="h-3.5 w-3.5 text-[#34D399]" />
+                          <Check className="h-3.5 w-3.5 text-[#22C55E]" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
@@ -466,7 +462,7 @@ export default function CuranceAiAssistantPage() {
                     <img
                       src={m.imageUrl}
                       alt="Attached hazard"
-                      className="mb-2.5 h-32 w-48 rounded-lg object-cover"
+                      className="mb-2.5 h-32 w-48 border border-black/20 object-cover"
                     />
                   )}
                   <p className="whitespace-pre-wrap">{m.text}</p>
@@ -474,7 +470,7 @@ export default function CuranceAiAssistantPage() {
               ))}
 
               {analyzing && (
-                <div className="font-mono-sys self-start rounded-xl border border-[#2DD4BF]/40 bg-[#2DD4BF]/10 px-4 py-2.5 text-xs uppercase tracking-[0.12em] text-[#2DD4BF]">
+                <div className="font-mono-sys self-start border border-[#FF4500]/50 bg-[#141416] px-4 py-3 text-xs uppercase tracking-[0.14em] text-[#FF4500]">
                   CURANCE AI IS THINKING...
                 </div>
               )}
@@ -482,18 +478,18 @@ export default function CuranceAiAssistantPage() {
             </div>
 
             {cameraActive && (
-              <div className="border-t border-white/[0.1] bg-black">
+              <div className="border-t border-[rgba(244,243,238,0.16)] bg-black">
                 <video ref={videoRef} autoPlay playsInline className="h-48 w-full object-cover" />
-                <div className="flex justify-end gap-2 bg-[#081116] p-3">
+                <div className="flex justify-end gap-2 border-t border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] p-3">
                   <button
                     onClick={stopCamera}
-                    className="font-mono-sys rounded-lg border border-white/[0.2] px-3.5 py-1.5 text-xs uppercase text-[#F4F1EA] cursor-pointer"
+                    className="font-mono-sys border border-[rgba(244,243,238,0.25)] px-3.5 py-1.5 text-xs uppercase text-[#F4F3EE] cursor-pointer"
                   >
                     CANCEL
                   </button>
                   <button
                     onClick={captureFrame}
-                    className="font-mono-sys rounded-lg bg-[#F5C451] px-4 py-1.5 text-xs font-bold uppercase text-[#081116] cursor-pointer"
+                    className="font-mono-sys bg-[#FF4500] px-4 py-1.5 text-xs font-semibold uppercase text-white cursor-pointer"
                   >
                     CAPTURE FRAME
                   </button>
@@ -502,16 +498,16 @@ export default function CuranceAiAssistantPage() {
             )}
 
             {imageDataUrl && !cameraActive && (
-              <div className="flex items-center justify-between border-t border-white/[0.1] bg-white/[0.04] px-5 py-2.5">
+              <div className="flex items-center justify-between border-t border-[rgba(244,243,238,0.16)] bg-[#121214] px-6 py-2.5 lg:px-8">
                 <div className="flex items-center gap-3">
-                  <img src={imageDataUrl} alt="Preview" className="h-12 w-16 rounded-lg object-cover" />
-                  <span className="font-mono-sys text-xs uppercase text-[#F4F1EA]">
+                  <img src={imageDataUrl} alt="Preview" className="h-12 w-16 object-cover" />
+                  <span className="font-mono-sys text-xs uppercase text-[#F4F3EE]">
                     PHOTO ATTACHED
                   </span>
                 </div>
                 <button
                   onClick={() => setImageDataUrl(undefined)}
-                  className="font-mono-sys text-xs uppercase text-[#FB7185] cursor-pointer"
+                  className="font-mono-sys text-xs uppercase text-[#FF4500] cursor-pointer"
                 >
                   REMOVE
                 </button>
@@ -523,32 +519,32 @@ export default function CuranceAiAssistantPage() {
                 e.preventDefault();
                 sendMessage();
               }}
-              className="border-t border-white/[0.1] bg-[#081116]/60 p-4 space-y-3"
+              className="border-t border-[rgba(244,243,238,0.16)] bg-[#0E0E0F] p-5 lg:px-8 space-y-3"
             >
-              <div className="flex items-center gap-2 rounded-xl border border-white/[0.16] bg-[#081116]/80 p-1.5">
+              <div className="flex items-center border border-[rgba(244,243,238,0.24)] bg-[#0A0A0A]">
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask Curance AI anything, or describe a street hazard..."
-                  className="flex-1 bg-transparent px-3 py-2 text-sm text-[#F4F1EA] placeholder-[#94A3B8] outline-none"
+                  className="flex-1 bg-transparent px-4 py-3.5 text-sm text-[#F4F3EE] placeholder-[#A1A1AA] outline-none"
                 />
                 <button
                   type="submit"
                   disabled={analyzing}
-                  className="font-mono-sys inline-flex items-center gap-2 rounded-lg bg-[#F5C451] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#081116] transition-colors hover:bg-[#2DD4BF] disabled:opacity-50 cursor-pointer"
+                  className="font-mono-sys inline-flex items-center gap-2 border-l border-[rgba(244,243,238,0.24)] bg-[#F4F3EE] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:bg-[#FF4500] hover:text-white disabled:opacity-50 cursor-pointer"
                 >
                   SEND <Send className="h-3.5 w-3.5" />
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={toggleMicRecording}
-                  className={`font-mono-sys inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                  className={`font-mono-sys inline-flex items-center gap-2 border px-3.5 py-2 text-xs uppercase tracking-[0.12em] cursor-pointer ${
                     recording
-                      ? "border-[#FB7185] bg-[#FB7185] font-bold text-[#081116]"
-                      : "border-white/[0.16] bg-white/[0.05] text-[#F4F1EA] hover:border-[#F5C451]"
+                      ? "border-[#FF4500] bg-[#FF4500] text-white"
+                      : "border-[rgba(244,243,238,0.24)] bg-[#141416] text-[#F4F3EE] hover:border-[#FF4500]"
                   }`}
                 >
                   {recording ? (
@@ -558,7 +554,7 @@ export default function CuranceAiAssistantPage() {
                     </>
                   ) : (
                     <>
-                      <Mic className="h-3.5 w-3.5 text-[#F5C451]" />
+                      <Mic className="h-3.5 w-3.5 text-[#FF4500]" />
                       RECORD VOICE
                     </>
                   )}
@@ -567,78 +563,78 @@ export default function CuranceAiAssistantPage() {
                 <button
                   type="button"
                   onClick={cameraActive ? stopCamera : startCamera}
-                  className="font-mono-sys inline-flex items-center gap-2 rounded-lg border border-white/[0.16] bg-white/[0.05] px-3.5 py-2 text-xs uppercase tracking-[0.1em] text-[#F4F1EA] hover:border-[#2DD4BF] cursor-pointer"
+                  className="font-mono-sys inline-flex items-center gap-2 border border-[rgba(244,243,238,0.24)] bg-[#141416] px-3.5 py-2 text-xs uppercase tracking-[0.12em] text-[#F4F3EE] hover:border-[#FF4500] cursor-pointer"
                 >
-                  <Camera className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                  <Camera className="h-3.5 w-3.5 text-[#FF4500]" />
                   LIVE CAMERA
                 </button>
 
-                <label className="font-mono-sys inline-flex items-center gap-2 rounded-lg border border-white/[0.16] bg-white/[0.05] px-3.5 py-2 text-xs uppercase tracking-[0.1em] text-[#F4F1EA] hover:border-[#2DD4BF] cursor-pointer">
-                  <Upload className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                <label className="font-mono-sys inline-flex items-center gap-2 border border-[rgba(244,243,238,0.24)] bg-[#141416] px-3.5 py-2 text-xs uppercase tracking-[0.12em] text-[#F4F3EE] hover:border-[#FF4500] cursor-pointer">
+                  <Upload className="h-3.5 w-3.5 text-[#FF4500]" />
                   UPLOAD PHOTO
                   <input type="file" accept="image/*" onChange={onUpload} className="hidden" />
                 </label>
               </div>
 
               {statusMsg && (
-                <p className="text-xs font-medium text-[#FB7185]">{statusMsg}</p>
+                <p className="text-xs font-medium text-[#FF4500]">{statusMsg}</p>
               )}
             </form>
           </div>
 
-          {/* Right 5 Cols: High-Contrast Ivory Triage Panel */}
-          <div className="rounded-2xl border border-white/15 bg-[#F4F1EA] p-6 text-[#081116] shadow-xl lg:col-span-5 lg:p-8">
+          {/* Right 5 Cols: Bone-Light Triage Output */}
+          <div className="bg-[#F4F3EE] p-6 text-[#0A0A0A] lg:col-span-5 lg:p-10">
             {!activeIncident ? (
-              <div className="flex h-full min-h-[360px] flex-col justify-between rounded-xl border border-[#081116]/15 bg-white p-7">
-                <div className="font-mono-sys text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">
+              <div className="flex h-full min-h-[360px] flex-col justify-between border border-[#0A0A0A]/20 bg-white p-7">
+                <div className="font-mono-sys text-xs font-semibold uppercase tracking-[0.16em] text-[#3F3F46]">
                   DISPATCH PANEL // STANDBY
                 </div>
                 <div className="my-8">
-                  <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#081116]">
+                  <h2 className="text-3xl font-bold uppercase tracking-[-0.03em] text-[#0A0A0A]">
                     READY FOR CHAT OR TRIAGE.
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#334155]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#27272A]">
                     Chat naturally with Curance AI on the left, record a voice
-                    note with your microphone, or report a street hazard to
-                    generate department routing and safety guidance here.
+                    note with your mic, or report a street hazard to generate
+                    department routing and safety guidance here.
                   </p>
                 </div>
-                <div className="font-mono-sys border-t border-[#081116]/15 pt-4 text-xs font-bold uppercase tracking-[0.12em] text-[#475569]">
+                <div className="font-mono-sys border-t border-[#0A0A0A]/15 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#3F3F46]">
                   CURANCE AI // BHOPAL MUNICIPAL NODE
                 </div>
               </div>
             ) : (
-              <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#081116]/15 pb-4">
-                  <span className="font-mono-sys rounded-lg bg-[#081116] px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#F5C451]">
+              <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0A0A0A]/20 pb-4">
+                  <span className="font-mono-sys bg-[#FF4500] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white">
                     {activeIncident.analysis.priority.replace("_", " ")} · SCORE{" "}
                     {activeIncident.analysis.severityScore}/100
                   </span>
-                  <span className="font-mono-sys text-xs font-bold uppercase text-[#0F766E]">
+                  <span className="font-mono-sys text-xs font-semibold uppercase text-[#18181B]">
                     CURANCE AI
                   </span>
                 </div>
 
                 <div>
-                  <div className="font-mono-sys text-xs font-bold uppercase tracking-[0.12em] text-[#475569]">
+                  <div className="font-mono-sys text-xs font-semibold uppercase text-[#3F3F46]">
                     ROUTE → {DEPARTMENT_META[activeIncident.analysis.department].label}
                   </div>
-                  <h2 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-[#081116]">
+                  <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#0A0A0A]">
                     {activeIncident.analysis.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#27272A]">
                     {activeIncident.analysis.verificationReason}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#0B171D] p-5 text-[#F4F1EA]">
-                  <div className="font-mono-sys mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#F5C451]">
+                <div className="border border-[#0A0A0A] bg-[#0A0A0A] p-5 text-[#F4F3EE]">
+                  <div className="font-mono-sys mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FF4500]">
                     IMMEDIATE CITIZEN SAFETY PROTOCOL
                   </div>
-                  <ul className="space-y-2 text-sm leading-relaxed">
+                  <ul className="space-y-2.5 text-sm leading-relaxed">
                     {activeIncident.analysis.citizenImmediateAdvice.map((tip, i) => (
                       <li key={i} className="flex gap-2.5">
-                        <span className="font-mono-sys font-bold text-[#2DD4BF]">
+                        <span className="font-mono-sys font-semibold text-[#FF4500]">
                           0{i + 1}
                         </span>
                         <span>{tip}</span>
@@ -647,29 +643,29 @@ export default function CuranceAiAssistantPage() {
                   </ul>
                 </div>
 
-                <div className="font-mono-sys flex flex-wrap justify-between gap-2 border-y border-[#081116]/15 py-3 text-xs font-bold uppercase text-[#1E293B]">
+                <div className="font-mono-sys flex flex-wrap justify-between gap-2 border-y border-[#0A0A0A]/20 py-3 text-xs font-semibold uppercase text-[#18181B]">
                   <span>LOC: {activeIncident.analysis.extractedLocationText}</span>
                   <span>ETA: {activeIncident.analysis.estimatedFixMinutes} MIN</span>
                 </div>
 
                 {submittedId ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#0B171D] p-4 text-[#F4F1EA]">
-                    <span className="font-mono-sys inline-flex items-center gap-2 text-xs font-bold uppercase text-[#34D399]">
-                      <span className="h-2 w-2 rounded-full bg-[#34D399]" />
+                  <div className="flex flex-wrap items-center justify-between gap-3 border border-[#0A0A0A] bg-[#0A0A0A] p-4 text-[#F4F3EE]">
+                    <span className="font-mono-sys inline-flex items-center gap-2 text-xs font-semibold uppercase text-[#F4F3EE]">
+                      <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
                       DISPATCHED // {submittedId}
                     </span>
                     <Link
                       href="/app"
-                      className="font-mono-sys rounded-lg bg-[#F5C451] px-4 py-2 text-xs font-bold uppercase text-[#081116]"
+                      className="font-mono-sys bg-[#FF4500] px-4 py-2 text-xs font-semibold uppercase text-white"
                     >
-                      OPEN 3D MAP →
+                      OPEN 3D COMMAND →
                     </Link>
                   </div>
                 ) : (
                   <button
                     onClick={dispatchTicket}
                     disabled={submitting}
-                    className="font-mono-sys w-full rounded-xl bg-[#081116] px-5 py-4 text-xs font-bold uppercase tracking-[0.14em] text-[#F4F1EA] transition-colors hover:bg-[#0F766E] disabled:opacity-50 cursor-pointer"
+                    className="font-mono-sys w-full bg-[#0A0A0A] px-5 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4F3EE] transition-colors hover:bg-[#FF4500] hover:text-white disabled:opacity-50 cursor-pointer"
                   >
                     {submitting
                       ? "DISPATCHING..."

@@ -3,13 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import { BHOPAL_MICRO_LOCATIONS } from "@/lib/geocode";
-import { CivicTicket, DEPARTMENT_META } from "@/lib/types";
+import { CivicTicket } from "@/lib/types";
 
 interface GodsEyeMapProps {
   tickets: CivicTicket[];
   selectedTicket: CivicTicket | null;
   onSelectTicket?: (ticket: CivicTicket) => void;
   showRouteForSelected?: boolean;
+  tall?: boolean;
 }
 
 const ZONE_PRESETS: Array<{ label: string; center: [number, number]; zoom: number }> = [
@@ -51,6 +52,7 @@ export default function GodsEyeMap({
   selectedTicket,
   onSelectTicket,
   showRouteForSelected = false,
+  tall = false,
 }: GodsEyeMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -61,12 +63,11 @@ export default function GodsEyeMap({
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
-    // Full-detail Liberty style shows MP Nagar streets, blocks, malls, parks & lakes
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: "https://tiles.openfreemap.org/styles/liberty",
-      center: [77.4326, 23.2335], // Focused on MP Nagar & Central Bhopal
-      zoom: 14.4,
+      center: [77.4326, 23.2335],
+      zoom: 14.5,
       pitch: 58,
       bearing: -16,
       attributionControl: false,
@@ -98,11 +99,11 @@ export default function GodsEyeMap({
                 ["linear"],
                 ["coalesce", ["get", "render_height"], ["get", "height"], 12],
                 0,
-                "#DCE4EA",
+                "#D8D5CE",
                 25,
-                "#B6C6D4",
+                "#B8B4AC",
                 60,
-                "#8EA4B8",
+                "#8A8A84",
               ],
               "fill-extrusion-height": [
                 "coalesce",
@@ -119,7 +120,7 @@ export default function GodsEyeMap({
             },
           });
         } catch {
-          // Ignore if style already renders 3D buildings
+          // Ignore if style lacks building layer
         }
       }
 
@@ -136,9 +137,9 @@ export default function GodsEyeMap({
         type: "line",
         source: "dispatch-route",
         paint: {
-          "line-color": "#0F766E",
+          "line-color": "#FF4500",
           "line-width": 8,
-          "line-opacity": 0.25,
+          "line-opacity": 0.22,
         },
       });
 
@@ -147,17 +148,16 @@ export default function GodsEyeMap({
         type: "line",
         source: "dispatch-route",
         paint: {
-          "line-color": "#0F766E",
+          "line-color": "#FF4500",
           "line-width": 4,
           "line-dasharray": [2, 1.2],
         },
       });
 
-      // Add subtle Bhopal & MP Nagar micro-area labels/markers so small areas are visible
       BHOPAL_MICRO_LOCATIONS.forEach((loc) => {
         const pill = document.createElement("div");
         pill.className =
-          "pointer-events-auto cursor-pointer rounded-md border border-slate-700/40 bg-[#081116]/85 px-1.5 py-0.5 text-[10px] font-medium text-[#F4F1EA] shadow-sm backdrop-blur";
+          "pointer-events-auto cursor-pointer border border-[#0A0A0A] bg-[#0A0A0A] px-1.5 py-0.5 text-[10px] font-semibold text-[#F4F3EE] shadow";
         pill.textContent = loc.name;
         pill.addEventListener("click", () => {
           map.flyTo({
@@ -196,22 +196,24 @@ export default function GodsEyeMap({
       const isSelected = selectedTicket?.id === ticket.id;
       const isResolved = ticket.status === "RESOLVED";
       const color = isResolved
-        ? "#10B981"
-        : DEPARTMENT_META[ticket.analysis.department].color;
+        ? "#22C55E"
+        : ticket.analysis.priority === "P0_CRITICAL"
+        ? "#FF4500"
+        : "#0A0A0A";
 
       const el = document.createElement("button");
       el.type = "button";
       el.className = "group relative flex items-center justify-center cursor-pointer";
-      el.style.width = isSelected ? "24px" : "18px";
-      el.style.height = isSelected ? "24px" : "18px";
+      el.style.width = isSelected ? "22px" : "16px";
+      el.style.height = isSelected ? "22px" : "16px";
 
       el.innerHTML = `
-        <span style="position:absolute;inset:-6px;border-radius:9999px;background:${color};opacity:${
-        isResolved ? "0.2" : "0.4"
+        <span style="position:absolute;inset:-6px;background:${color};opacity:${
+        isResolved ? "0.2" : "0.35"
       };animation:${
         isResolved ? "none" : "ping 1.8s cubic-bezier(0,0,0.2,1) infinite"
       };"></span>
-        <span style="position:relative;width:100%;height:100%;border-radius:9999px;background:${color};border:2.5px solid #081116;box-shadow:0 4px 12px rgba(0,0,0,0.35);"></span>
+        <span style="position:relative;width:100%;height:100%;background:${color};border:2px solid #F4F3EE;box-shadow:0 3px 10px rgba(0,0,0,0.4);"></span>
       `;
 
       el.addEventListener("click", () => {
@@ -222,9 +224,9 @@ export default function GodsEyeMap({
         .setLngLat(ticket.coordinates)
         .setPopup(
           new maplibregl.Popup({ offset: 16, closeButton: false }).setHTML(
-            `<div style="background:#081116;color:#F4F1EA;padding:8px 10px;border-radius:8px;font-size:11px;border:1px solid rgba(255,255,255,0.2);">
+            `<div style="background:#0A0A0A;color:#F4F3EE;padding:8px 10px;font-size:11px;border:1px solid rgba(244,243,238,0.2);">
               <strong>${ticket.id}</strong> // ${ticket.analysis.title}<br/>
-              <span style="color:#94A3B8;">${ticket.analysis.extractedLocationText}</span>
+              <span style="color:#A1A1AA;">${ticket.analysis.extractedLocationText}</span>
             </div>`
           )
         )
@@ -295,16 +297,19 @@ export default function GodsEyeMap({
   }, [selectedTicket]);
 
   return (
-    <div className="glass-panel relative flex h-[390px] w-full flex-col overflow-hidden rounded-2xl">
-      {/* Quick Neighborhood Fly-To Bar */}
-      <div className="z-10 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.1] bg-[#081116]/90 px-4 py-2.5 backdrop-blur-md">
+    <div
+      className={`relative flex w-full flex-col overflow-hidden rounded-none border border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] ${
+        tall ? "h-[540px]" : "h-[380px]"
+      }`}
+    >
+      <div className="z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="font-mono-sys text-xs uppercase tracking-[0.12em] text-[#F5C451]">
-            3D BHOPAL &amp; MP NAGAR
+          <span className="font-mono-sys text-xs uppercase tracking-[0.14em] text-[#FF4500]">
+            MAPLIBRE 3D // BHOPAL &amp; MP NAGAR
           </span>
           {routeMode !== "none" && (
-            <span className="font-mono-sys rounded-md bg-[#2DD4BF]/15 px-2 py-0.5 text-[10px] font-semibold text-[#2DD4BF]">
-              {routeMode === "osrm" ? "OSRM ROUTE" : "DIRECT ROUTE"}
+            <span className="font-mono-sys border border-[rgba(244,243,238,0.2)] px-2 py-0.5 text-[10px] text-[#F4F3EE]">
+              {routeMode === "osrm" ? "OSRM LIVE ROUTE" : "DIRECT ROUTE"}
             </span>
           )}
         </div>
@@ -322,7 +327,7 @@ export default function GodsEyeMap({
                   duration: 900,
                 })
               }
-              className="rounded-md border border-white/[0.12] bg-white/[0.05] px-2 py-1 text-[10px] font-medium text-[#E2E8F0] transition-colors hover:border-[#F5C451] hover:text-[#F5C451] cursor-pointer"
+              className="font-mono-sys border border-[rgba(244,243,238,0.18)] bg-[#111111] px-2 py-1 text-[10px] uppercase text-[#F4F3EE] hover:border-[#FF4500] hover:text-[#FF4500] cursor-pointer"
             >
               {z.label}
             </button>
@@ -333,8 +338,8 @@ export default function GodsEyeMap({
       <div className="relative min-h-0 flex-1 w-full">
         <div ref={mapContainerRef} className="h-full w-full" />
         {selectedTicket && (
-          <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-lg border border-white/[0.15] bg-[#081116]/85 px-3 py-1.5 text-xs text-[#F4F1EA] backdrop-blur-md">
-            Target: <strong className="text-[#F5C451]">{selectedTicket.analysis.extractedLocationText}</strong>
+          <div className="font-mono-sys pointer-events-none absolute bottom-3 left-3 z-10 border border-[rgba(244,243,238,0.2)] bg-[#0A0A0A]/90 px-3 py-1.5 text-xs text-[#F4F3EE]">
+            TARGET: {selectedTicket.analysis.extractedLocationText}
           </div>
         )}
       </div>

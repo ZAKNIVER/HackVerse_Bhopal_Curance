@@ -26,20 +26,11 @@ import {
   IntakeSource,
 } from "@/lib/types";
 
-const CivicPulsePrism = dynamic(() => import("@/components/CivicPulsePrism"), {
-  ssr: false,
-  loading: () => (
-    <div className="glass-panel font-mono-sys flex h-[230px] items-center justify-center rounded-2xl text-xs uppercase text-[#94A3B8]">
-      INITIALIZING HORIZON RADAR...
-    </div>
-  ),
-});
-
 const GodsEyeMap = dynamic(() => import("@/components/GodsEyeMap"), {
   ssr: false,
   loading: () => (
-    <div className="glass-panel font-mono-sys flex h-[390px] items-center justify-center rounded-2xl text-xs uppercase text-[#94A3B8]">
-      LOADING 3D BHOPAL &amp; MP NAGAR...
+    <div className="font-mono-sys flex h-[540px] items-center justify-center border border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] text-xs uppercase text-[#A1A1AA]">
+      LOADING MAPLIBRE 3D BHOPAL...
     </div>
   ),
 });
@@ -466,42 +457,48 @@ function UnifiedAppInner() {
     (t) => t.status === "ASSIGNED" || t.status === "RESOLVED"
   );
 
+  const openCount = tickets.filter((t) => t.status === "OPEN").length;
+  const activeCount = tickets.filter((t) => t.status === "ASSIGNED").length;
+  const closedCount = tickets.filter((t) => t.status === "RESOLVED").length;
+
   return (
-    <div className="animate-page-in min-h-screen text-[#F4F1EA]">
-      <header className="sticky top-0 z-40 h-16 w-full border-b border-white/[0.1] bg-[#081116]/85 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#0A0A0A] text-[#F4F3EE]">
+      <header className="sticky top-0 z-40 h-16 w-full border-b border-[rgba(244,243,238,0.16)] bg-[#0A0A0A]">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8">
           <div className="flex items-center gap-4">
             <Link
               href="/"
               prefetch={true}
-              className="font-mono-sys text-xs uppercase tracking-[0.12em] text-[#94A3B8] hover:text-[#F5C451]"
+              className="font-mono-sys text-xs uppercase tracking-[0.14em] text-[#A1A1AA] hover:text-[#FF4500]"
             >
               ← EXIT
             </Link>
-            <div className="font-display flex items-center gap-2 text-base font-extrabold tracking-tight text-[#F4F1EA]">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F5C451]" />
+            <div className="flex items-center gap-2 text-sm font-extrabold tracking-[-0.04em] text-[#F4F3EE]">
+              <span className="h-2 w-2 rounded-full bg-[#FF4500]" />
               CURANCE
-              <span className="font-mono-sys hidden sm:inline text-xs font-normal uppercase tracking-[0.12em] text-[#94A3B8]">
+              <span className="font-mono-sys hidden sm:inline text-xs font-normal uppercase tracking-[0.14em] text-[#A1A1AA]">
                 // COMMAND
               </span>
             </div>
           </div>
 
-          <div className="flex items-center rounded-xl border border-white/[0.14] bg-white/[0.04] p-1">
+          <div className="flex items-center border border-[rgba(244,243,238,0.2)]">
             {(
               [
                 { id: "CITIZEN", label: "01 CITIZEN" },
                 { id: "COORDINATOR", label: "02 COORDINATOR" },
                 { id: "WORKER", label: "03 WORKER" },
               ] as Array<{ id: Role; label: string }>
-            ).map((tab) => (
+            ).map((tab, idx) => (
               <button
                 key={tab.id}
                 onClick={() => setRole(tab.id)}
-                className={`font-mono-sys rounded-lg px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em] transition-all cursor-pointer ${
+                className={`font-mono-sys px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                  idx > 0 ? "border-l border-[rgba(244,243,238,0.2)]" : ""
+                } ${
                   role === tab.id
-                    ? "bg-[#F5C451] text-[#081116]"
-                    : "text-[#CBD5E1] hover:text-white"
+                    ? "bg-[#F4F3EE] text-[#0A0A0A]"
+                    : "bg-transparent text-[#A1A1AA] hover:text-[#F4F3EE]"
                 }`}
               >
                 {tab.label}
@@ -512,13 +509,13 @@ function UnifiedAppInner() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setWhatsappOpen(true)}
-              className="font-mono-sys rounded-lg border border-white/[0.16] bg-white/[0.05] px-3.5 py-2 text-xs font-bold uppercase tracking-[0.1em] text-[#F4F1EA] hover:border-[#2DD4BF] hover:text-[#2DD4BF] cursor-pointer"
+              className="font-mono-sys border border-[rgba(244,243,238,0.22)] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F4F3EE] hover:border-[#FF4500] hover:text-[#FF4500] cursor-pointer"
             >
               WHATSAPP BOT
             </button>
             <button
               onClick={resetDemo}
-              className="font-mono-sys inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] px-3 py-2 text-xs uppercase text-[#94A3B8] hover:text-[#F4F1EA] cursor-pointer"
+              className="font-mono-sys inline-flex items-center gap-1.5 border border-[rgba(244,243,238,0.16)] px-3 py-2 text-xs uppercase tracking-[0.12em] text-[#A1A1AA] hover:text-[#F4F3EE] cursor-pointer"
               title="Reset sample tickets"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -529,19 +526,19 @@ function UnifiedAppInner() {
       </header>
 
       {toast && (
-        <div className="glass-panel font-mono-sys fixed bottom-5 right-5 z-50 rounded-xl border-[#F5C451]/60 px-4 py-3 text-xs uppercase tracking-[0.12em] text-[#F5C451]">
+        <div className="font-mono-sys fixed bottom-5 right-5 z-50 border border-[#FF4500] bg-[#0A0A0A] px-4 py-3 text-xs uppercase tracking-[0.12em] text-[#F4F3EE] shadow-2xl">
           {toast}
         </div>
       )}
 
-      <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">
+      <main className="mx-auto max-w-[1440px] border-x border-[rgba(244,243,238,0.16)]">
         {/* ================= ROLE 1: CITIZEN ================= */}
         {role === "CITIZEN" && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
-              <div className="glass-panel rounded-2xl p-6">
-                <div className="font-mono-sys mb-3 flex items-center justify-between text-xs uppercase tracking-[0.14em] text-[#94A3B8]">
-                  <span className="text-[#F5C451]">01 // 1-CLICK DEMO PRESETS</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="border-b border-[rgba(244,243,238,0.16)] lg:col-span-7 lg:border-b-0 lg:border-r">
+              <div className="border-b border-[rgba(244,243,238,0.16)] p-6 lg:p-8">
+                <div className="font-mono-sys mb-3 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
+                  <span className="text-[#FF4500]">01 // 1-CLICK DEMO PRESETS</span>
                   <span>CURANCE AI</span>
                 </div>
                 <div className="grid gap-2.5 sm:grid-cols-3">
@@ -555,12 +552,12 @@ function UnifiedAppInner() {
                         setSourceType("SAMPLE_CASE");
                         runGeminiAnalysis(sc.description, "SAMPLE_CASE");
                       }}
-                      className="rounded-xl border border-white/[0.12] bg-[#081116]/60 p-3.5 text-left transition-colors hover:border-[#F5C451] cursor-pointer disabled:opacity-50"
+                      className="border border-[rgba(244,243,238,0.16)] bg-[#101012] p-3.5 text-left transition-colors hover:border-[#FF4500] cursor-pointer disabled:opacity-50"
                     >
-                      <div className="font-mono-sys text-[11px] font-bold uppercase text-[#F5C451]">
+                      <div className="font-mono-sys text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FF4500]">
                         {sc.badge}
                       </div>
-                      <div className="mt-1.5 text-xs font-semibold text-[#F4F1EA] line-clamp-2">
+                      <div className="mt-1.5 text-xs font-semibold text-[#F4F3EE] line-clamp-2">
                         {sc.label}
                       </div>
                     </button>
@@ -568,16 +565,16 @@ function UnifiedAppInner() {
                 </div>
               </div>
 
-              <div className="glass-panel rounded-2xl p-6 space-y-4">
+              <div className="p-6 lg:p-8 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight">
+                  <h2 className="text-2xl font-bold uppercase tracking-[-0.03em]">
                     SUBMIT HAZARD REPORT
                   </h2>
                   <input
                     value={citizenName}
                     onChange={(e) => setCitizenName(e.target.value)}
                     placeholder="Reporter name"
-                    className="font-mono-sys w-48 rounded-lg border border-white/[0.16] bg-[#081116]/70 px-3 py-1.5 text-xs text-[#F4F1EA] outline-none focus:border-[#F5C451]"
+                    className="font-mono-sys w-48 border border-[rgba(244,243,238,0.22)] bg-[#101012] px-3 py-1.5 text-xs text-[#F4F3EE] outline-none focus:border-[#FF4500]"
                   />
                 </div>
 
@@ -586,27 +583,27 @@ function UnifiedAppInner() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe the street hazard & MP Nagar / Bhopal landmark (or record voice)..."
-                  className="w-full rounded-xl border border-white/[0.16] bg-[#081116]/70 p-4 text-sm text-[#F4F1EA] placeholder-[#94A3B8] outline-none focus:border-[#F5C451]"
+                  className="w-full border border-[rgba(244,243,238,0.22)] bg-[#101012] p-4 text-sm text-[#F4F3EE] placeholder-[#A1A1AA] outline-none focus:border-[#FF4500]"
                 />
 
                 {cameraActive && (
-                  <div className="overflow-hidden rounded-xl border border-[#F5C451] bg-black">
+                  <div className="border border-[#FF4500] bg-black">
                     <video
                       ref={videoRef}
                       autoPlay
                       playsInline
                       className="h-48 w-full object-cover"
                     />
-                    <div className="flex justify-end gap-2 bg-[#081116] p-2.5">
+                    <div className="flex justify-end gap-2 border-t border-[rgba(244,243,238,0.16)] bg-[#0A0A0A] p-2.5">
                       <button
                         onClick={stopCamera}
-                        className="font-mono-sys rounded-lg border border-white/[0.2] px-3 py-1.5 text-xs uppercase text-[#F4F1EA] cursor-pointer"
+                        className="font-mono-sys border border-[rgba(244,243,238,0.25)] px-3 py-1.5 text-xs uppercase text-[#F4F3EE] cursor-pointer"
                       >
                         CANCEL
                       </button>
                       <button
                         onClick={captureSnapshot}
-                        className="font-mono-sys rounded-lg bg-[#F5C451] px-3.5 py-1.5 text-xs font-bold uppercase text-[#081116] cursor-pointer"
+                        className="font-mono-sys bg-[#FF4500] px-3.5 py-1.5 text-xs font-semibold uppercase text-white cursor-pointer"
                       >
                         CAPTURE FRAME
                       </button>
@@ -615,15 +612,15 @@ function UnifiedAppInner() {
                 )}
 
                 {imageDataUrl && !cameraActive && (
-                  <div className="flex items-center justify-between rounded-xl border border-white/[0.14] bg-[#081116]/70 p-2.5">
+                  <div className="flex items-center justify-between border border-[rgba(244,243,238,0.2)] bg-[#101012] p-2.5">
                     <img
                       src={imageDataUrl}
                       alt="Captured hazard"
-                      className="h-20 w-32 rounded-lg object-cover"
+                      className="h-20 w-32 object-cover"
                     />
                     <button
                       onClick={() => setImageDataUrl(undefined)}
-                      className="font-mono-sys text-xs uppercase text-[#FB7185] cursor-pointer"
+                      className="font-mono-sys text-xs uppercase text-[#FF4500] cursor-pointer"
                     >
                       REMOVE
                     </button>
@@ -635,10 +632,10 @@ function UnifiedAppInner() {
                     <button
                       type="button"
                       onClick={toggleMicRecording}
-                      className={`font-mono-sys inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs uppercase tracking-[0.1em] cursor-pointer ${
+                      className={`font-mono-sys inline-flex items-center gap-1.5 border px-3.5 py-2 text-xs uppercase tracking-[0.12em] cursor-pointer ${
                         recording
-                          ? "border-[#FB7185] bg-[#FB7185] font-bold text-[#081116]"
-                          : "border-white/[0.16] bg-white/[0.05] text-[#F4F1EA] hover:border-[#F5C451]"
+                          ? "border-[#FF4500] bg-[#FF4500] text-white"
+                          : "border-[rgba(244,243,238,0.22)] text-[#F4F3EE] hover:border-[#FF4500]"
                       }`}
                     >
                       {recording ? (
@@ -648,7 +645,7 @@ function UnifiedAppInner() {
                         </>
                       ) : (
                         <>
-                          <Mic className="h-3.5 w-3.5 text-[#F5C451]" />
+                          <Mic className="h-3.5 w-3.5 text-[#FF4500]" />
                           VOICE
                         </>
                       )}
@@ -657,14 +654,14 @@ function UnifiedAppInner() {
                     <button
                       type="button"
                       onClick={cameraActive ? stopCamera : startCamera}
-                      className="font-mono-sys inline-flex items-center gap-1.5 rounded-lg border border-white/[0.16] bg-white/[0.05] px-3.5 py-2 text-xs uppercase tracking-[0.1em] text-[#F4F1EA] hover:border-[#2DD4BF] cursor-pointer"
+                      className="font-mono-sys inline-flex items-center gap-1.5 border border-[rgba(244,243,238,0.22)] px-3.5 py-2 text-xs uppercase tracking-[0.12em] text-[#F4F3EE] hover:border-[#FF4500] cursor-pointer"
                     >
-                      <Camera className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                      <Camera className="h-3.5 w-3.5 text-[#FF4500]" />
                       CAMERA
                     </button>
 
-                    <label className="font-mono-sys inline-flex items-center gap-1.5 rounded-lg border border-white/[0.16] bg-white/[0.05] px-3.5 py-2 text-xs uppercase tracking-[0.1em] text-[#F4F1EA] hover:border-[#2DD4BF] cursor-pointer">
-                      <Upload className="h-3.5 w-3.5 text-[#2DD4BF]" />
+                    <label className="font-mono-sys inline-flex items-center gap-1.5 border border-[rgba(244,243,238,0.22)] px-3.5 py-2 text-xs uppercase tracking-[0.12em] text-[#F4F3EE] hover:border-[#FF4500] cursor-pointer">
+                      <Upload className="h-3.5 w-3.5 text-[#FF4500]" />
                       PHOTO
                       <input
                         type="file"
@@ -679,7 +676,7 @@ function UnifiedAppInner() {
                     type="button"
                     disabled={analyzing}
                     onClick={() => runGeminiAnalysis()}
-                    className="font-mono-sys rounded-xl bg-[#F5C451] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#081116] transition-colors hover:bg-[#2DD4BF] disabled:opacity-50 cursor-pointer"
+                    className="font-mono-sys bg-[#F4F3EE] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:bg-[#FF4500] hover:text-white disabled:opacity-50 cursor-pointer"
                   >
                     {analyzing ? "ANALYZING..." : "ANALYZE WITH CURANCE AI →"}
                   </button>
@@ -687,58 +684,60 @@ function UnifiedAppInner() {
               </div>
 
               {chatReply && (
-                <div className="glass-panel rounded-2xl p-5">
-                  <div className="font-mono-sys text-xs font-bold uppercase tracking-[0.14em] text-[#2DD4BF]">
+                <div className="mx-6 mb-6 border border-[rgba(244,243,238,0.22)] bg-[#141416] p-5 lg:mx-8">
+                  <div className="font-mono-sys text-xs uppercase tracking-[0.16em] text-[#FF4500]">
                     CURANCE AI
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#F4F1EA]">{chatReply}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#F4F3EE]">{chatReply}</p>
                 </div>
               )}
 
               {previewAnalysis && (
-                <div className="rounded-2xl border border-white/15 bg-[#F4F1EA] p-6 text-[#081116] shadow-xl space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#081116]/15 pb-3">
-                    <span className="font-mono-sys rounded-lg bg-[#081116] px-3 py-1 text-xs font-bold uppercase text-[#F5C451]">
+                <div className="mx-6 mb-8 border border-[#0A0A0A]/20 bg-[#F4F3EE] p-6 text-[#0A0A0A] lg:mx-8 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0A0A0A]/20 pb-3">
+                    <span className="font-mono-sys bg-[#FF4500] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">
                       {previewAnalysis.analysis.priority.replace("_", " ")} · SCORE{" "}
                       {previewAnalysis.analysis.severityScore}/100
                     </span>
-                    <span className="font-mono-sys text-xs font-bold uppercase text-[#0F766E]">
+                    <span className="font-mono-sys text-xs font-semibold uppercase text-[#27272A]">
                       {DEPARTMENT_META[previewAnalysis.analysis.department].shortLabel}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-2xl font-extrabold tracking-tight">
+                    <h3 className="text-2xl font-bold tracking-[-0.03em]">
                       {previewAnalysis.analysis.title}
                     </h3>
-                    <p className="mt-1 text-sm text-[#334155]">
+                    <p className="mt-1 text-sm text-[#27272A]">
                       {previewAnalysis.analysis.verificationReason}
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-[#0B171D] p-4 text-[#F4F1EA]">
-                    <div className="font-mono-sys mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#F5C451]">
+                  <div className="bg-[#0A0A0A] p-4 text-[#F4F3EE]">
+                    <div className="font-mono-sys mb-2 text-xs uppercase tracking-[0.16em] text-[#FF4500]">
                       IMMEDIATE SAFETY PROTOCOL
                     </div>
                     <ul className="space-y-1.5 text-sm">
-                      {previewAnalysis.analysis.citizenImmediateAdvice.map((tip, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="font-mono-sys text-[#2DD4BF]">0{i + 1}</span>
-                          <span>{tip}</span>
-                        </li>
-                      ))}
+                      {previewAnalysis.analysis.citizenImmediateAdvice.map(
+                        (tip, i) => (
+                          <li key={i} className="flex gap-2">
+                            <span className="font-mono-sys text-[#FF4500]">0{i + 1}</span>
+                            <span>{tip}</span>
+                          </li>
+                        )
+                      )}
                     </ul>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="font-mono-sys text-xs font-bold uppercase text-[#1E293B]">
+                    <div className="font-mono-sys text-xs font-medium uppercase text-[#27272A]">
                       {previewAnalysis.analysis.extractedLocationText} · EST{" "}
                       {previewAnalysis.analysis.estimatedFixMinutes} MIN
                     </div>
                     <button
                       onClick={submitAnalyzedTicket}
                       disabled={submitting}
-                      className="font-mono-sys inline-flex items-center gap-2 rounded-xl bg-[#081116] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#F4F1EA] hover:bg-[#0F766E] disabled:opacity-50 cursor-pointer"
+                      className="font-mono-sys inline-flex items-center gap-2 bg-[#0A0A0A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F3EE] hover:bg-[#FF4500] hover:text-white disabled:opacity-50 cursor-pointer"
                     >
                       <CheckCircle2 className="h-4 w-4" />
                       {submitting ? "DISPATCHING..." : "APPROVE & SUBMIT →"}
@@ -748,54 +747,55 @@ function UnifiedAppInner() {
               )}
             </div>
 
-            <div className="glass-panel rounded-2xl p-6 lg:col-span-5">
-              <div className="border-b border-white/[0.1] pb-4">
-                <div className="font-mono-sys text-xs uppercase tracking-[0.14em] text-[#2DD4BF]">
+            <div className="p-6 lg:col-span-5 lg:p-8">
+              <div className="border-b border-[rgba(244,243,238,0.16)] pb-4">
+                <div className="font-mono-sys text-xs uppercase tracking-[0.16em] text-[#FF4500]">
                   LIVE LEDGER // CLOSED-LOOP FEED
                 </div>
-                <h2 className="font-display mt-1.5 text-2xl font-extrabold tracking-tight">
+                <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em]">
                   CITIZEN TRACKER
                 </h2>
               </div>
 
-              <div className="divide-y divide-white/[0.1] max-h-[600px] overflow-y-auto">
+              <div className="divide-y divide-[rgba(244,243,238,0.16)] max-h-[600px] overflow-y-auto">
                 {tickets.map((t) => {
                   const dept = DEPARTMENT_META[t.analysis.department];
                   const isResolved = t.status === "RESOLVED";
                   return (
                     <div key={t.id} className="py-4 space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono-sys text-xs font-bold text-[#F4F1EA]">
+                        <span className="font-mono-sys text-xs font-semibold text-[#F4F3EE]">
                           {t.id} // {dept.shortLabel.toUpperCase()}
                         </span>
                         <span
-                          className={`font-mono-sys inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                          className={`font-mono-sys inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
                             isResolved
-                              ? "border border-[#34D399]/40 bg-[#34D399]/15 text-[#34D399]"
+                              ? "border border-[rgba(244,243,238,0.3)] bg-[#141416] text-[#F4F3EE]"
                               : t.status === "ASSIGNED"
-                              ? "bg-[#F5C451]/15 text-[#F5C451]"
-                              : "bg-[#FB7185]/20 text-[#FB7185]"
+                              ? "bg-[#F4F3EE] text-[#0A0A0A]"
+                              : "bg-[#FF4500] text-white"
                           }`}
                         >
+                          {isResolved && <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />}
                           {t.status}
                         </span>
                       </div>
 
-                      <div className="text-sm font-semibold text-[#F4F1EA]">
+                      <div className="text-sm font-semibold text-[#F4F3EE]">
                         {t.analysis.title}
                       </div>
 
-                      <div className="font-mono-sys text-xs text-[#94A3B8]">
+                      <div className="font-mono-sys text-xs uppercase text-[#A1A1AA]">
                         {t.analysis.extractedLocationText}
                         {t.assignedWorker ? ` · ${t.assignedWorker}` : ""}
                       </div>
 
                       {isResolved && (
-                        <div className="mt-3 rounded-xl bg-[#F4F1EA] p-4 text-[#081116] space-y-2.5">
-                          <div className="font-mono-sys text-xs font-bold uppercase text-[#0F766E]">
+                        <div className="mt-3 border border-[#0A0A0A]/20 bg-[#F4F3EE] p-4 text-[#0A0A0A] space-y-2.5">
+                          <div className="font-mono-sys text-xs font-bold uppercase text-[#0A0A0A]">
                             ✓ RESOLUTION CONFIRMED
                           </div>
-                          <p className="text-xs leading-relaxed text-[#334155]">
+                          <p className="text-xs leading-relaxed text-[#27272A]">
                             {t.analysis.resolutionSharePrompt}
                           </p>
                           <div className="flex items-center justify-between pt-1">
@@ -810,8 +810,8 @@ function UnifiedAppInner() {
                                   <Star
                                     className={`h-4 w-4 ${
                                       (t.citizenRating || 0) >= star
-                                        ? "fill-[#F5C451] text-[#F5C451]"
-                                        : "text-[#94A3B8]"
+                                        ? "fill-[#FF4500] text-[#FF4500]"
+                                        : "text-[#71717A]"
                                     }`}
                                   />
                                 </button>
@@ -822,7 +822,7 @@ function UnifiedAppInner() {
                                 navigator.clipboard?.writeText(window.location.origin);
                                 showToast("CURANCE LINK COPIED.");
                               }}
-                              className="font-mono-sys inline-flex items-center gap-1.5 rounded-lg bg-[#081116] px-3.5 py-1.5 text-xs font-bold uppercase text-[#F4F1EA] hover:bg-[#0F766E] cursor-pointer"
+                              className="font-mono-sys inline-flex items-center gap-1.5 bg-[#0A0A0A] px-3.5 py-1.5 text-xs font-semibold uppercase text-[#F4F3EE] hover:bg-[#FF4500] cursor-pointer"
                             >
                               <Share2 className="h-3.5 w-3.5" />
                               SHARE CURANCE
@@ -838,23 +838,23 @@ function UnifiedAppInner() {
           </div>
         )}
 
-        {/* ================= ROLE 2: COORDINATOR ================= */}
+        {/* ================= ROLE 2: COORDINATOR (NO RADAR, FULL-HEIGHT 3D MAP) ================= */}
         {role === "COORDINATOR" && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="glass-panel flex flex-col overflow-hidden rounded-2xl lg:col-span-5">
-              <div className="border-b border-white/[0.1] p-5">
-                <div className="font-mono-sys flex items-center justify-between text-xs uppercase tracking-[0.14em] text-[#94A3B8]">
-                  <span className="text-[#F5C451]">02 // DEPARTMENT QUEUES</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="border-b border-[rgba(244,243,238,0.16)] lg:col-span-5 lg:border-b-0 lg:border-r">
+              <div className="border-b border-[rgba(244,243,238,0.16)] p-6">
+                <div className="font-mono-sys flex items-center justify-between text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
+                  <span className="text-[#FF4500]">02 // DEPARTMENT QUEUES</span>
                   <span>{filteredTickets.length} TICKETS</span>
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   <button
                     onClick={() => setDeptFilter("ALL")}
-                    className={`font-mono-sys rounded-lg border px-3 py-1.5 text-xs uppercase cursor-pointer ${
+                    className={`font-mono-sys border px-3 py-1.5 text-xs uppercase cursor-pointer ${
                       deptFilter === "ALL"
-                        ? "border-[#F5C451] bg-[#F5C451] font-bold text-[#081116]"
-                        : "border-white/[0.14] text-[#CBD5E1] hover:text-white"
+                        ? "border-[#F4F3EE] bg-[#F4F3EE] text-[#0A0A0A]"
+                        : "border-[rgba(244,243,238,0.2)] text-[#A1A1AA] hover:text-[#F4F3EE]"
                     }`}
                   >
                     ALL ({tickets.length})
@@ -867,10 +867,10 @@ function UnifiedAppInner() {
                       <button
                         key={dept}
                         onClick={() => setDeptFilter(dept)}
-                        className={`font-mono-sys rounded-lg border px-3 py-1.5 text-xs uppercase cursor-pointer ${
+                        className={`font-mono-sys border px-3 py-1.5 text-xs uppercase cursor-pointer ${
                           deptFilter === dept
-                            ? "border-[#F5C451] bg-[#F5C451] font-bold text-[#081116]"
-                            : "border-white/[0.14] text-[#CBD5E1] hover:text-white"
+                            ? "border-[#F4F3EE] bg-[#F4F3EE] text-[#0A0A0A]"
+                            : "border-[rgba(244,243,238,0.2)] text-[#A1A1AA] hover:text-[#F4F3EE]"
                         }`}
                       >
                         {DEPARTMENT_META[dept].shortLabel.toUpperCase()} ({count})
@@ -880,7 +880,7 @@ function UnifiedAppInner() {
                 </div>
               </div>
 
-              <div className="divide-y divide-white/[0.1] max-h-[580px] overflow-y-auto">
+              <div className="divide-y divide-[rgba(244,243,238,0.16)] max-h-[580px] overflow-y-auto">
                 {filteredTickets.map((t) => {
                   const dept = DEPARTMENT_META[t.analysis.department];
                   const isSelected = selectedTicket?.id === t.id;
@@ -890,42 +890,45 @@ function UnifiedAppInner() {
                       onClick={() => setSelectedTicketId(t.id)}
                       className={`p-5 transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-white/[0.08] border-l-4 border-l-[#F5C451]"
-                          : "hover:bg-white/[0.04]"
+                          ? "bg-[#141416] border-l-2 border-l-[#FF4500]"
+                          : "hover:bg-[#101012]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-mono-sys flex items-center gap-2 text-xs uppercase text-[#94A3B8]">
-                            <span className="font-bold text-[#F4F1EA]">{t.id}</span>
+                          <div className="font-mono-sys flex items-center gap-2 text-xs uppercase text-[#A1A1AA]">
+                            <span className="text-[#F4F3EE] font-semibold">{t.id}</span>
                             <span>/</span>
-                            <span className="text-[#F5C451]">{dept.shortLabel}</span>
+                            <span className="text-[#FF4500]">{dept.shortLabel}</span>
                           </div>
-                          <h3 className="mt-1.5 text-base font-bold text-[#F4F1EA]">
+                          <h3 className="mt-1.5 text-base font-bold text-[#F4F3EE]">
                             {t.analysis.title}
                           </h3>
-                          <p className="font-mono-sys mt-1 text-xs text-[#94A3B8]">
+                          <p className="font-mono-sys mt-1 text-xs uppercase text-[#A1A1AA]">
                             {t.analysis.extractedLocationText} · SEV{" "}
                             {t.analysis.severityScore}/100
                           </p>
                         </div>
 
                         <span
-                          className={`font-mono-sys rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                          className={`font-mono-sys inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
                             t.status === "RESOLVED"
-                              ? "bg-[#34D399]/15 text-[#34D399]"
+                              ? "border border-[rgba(244,243,238,0.3)] bg-[#0A0A0A] text-[#F4F3EE]"
                               : t.status === "ASSIGNED"
-                              ? "bg-[#F5C451]/15 text-[#F5C451]"
-                              : "bg-[#FB7185]/20 text-[#FB7185]"
+                              ? "bg-[#F4F3EE] text-[#0A0A0A]"
+                              : "bg-[#FF4500] text-white"
                           }`}
                         >
+                          {t.status === "RESOLVED" && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                          )}
                           {t.status}
                         </span>
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
-                        <span className="font-mono-sys text-xs text-[#CBD5E1]">
-                          {t.assignedWorker || `Depot: ${dept.depotName}`}
+                      <div className="mt-3 flex items-center justify-between gap-2 border-t border-[rgba(244,243,238,0.12)] pt-3">
+                        <span className="font-mono-sys text-xs uppercase text-[#A1A1AA]">
+                          {t.assignedWorker || `DEPOT: ${dept.depotName}`}
                         </span>
                         {t.status === "OPEN" && (
                           <button
@@ -933,7 +936,7 @@ function UnifiedAppInner() {
                               e.stopPropagation();
                               assignWorker(t.id);
                             }}
-                            className="font-mono-sys rounded-lg bg-[#F5C451] px-3.5 py-1.5 text-xs font-bold uppercase text-[#081116] hover:bg-[#2DD4BF] cursor-pointer"
+                            className="font-mono-sys bg-[#F4F3EE] px-3.5 py-1.5 text-xs font-semibold uppercase text-[#0A0A0A] hover:bg-[#FF4500] hover:text-white cursor-pointer"
                           >
                             ASSIGN {dept.workerName.split(" (")[0].toUpperCase()}
                           </button>
@@ -945,9 +948,21 @@ function UnifiedAppInner() {
               </div>
             </div>
 
-            <div className="space-y-5 lg:col-span-7">
-              <CivicPulsePrism tickets={tickets} selectedDepartment={deptFilter} />
+            <div className="space-y-4 p-6 lg:col-span-7">
+              <div className="font-mono-sys flex flex-wrap items-center justify-between gap-3 border border-[rgba(244,243,238,0.16)] bg-[#0E0E0F] px-5 py-3 text-xs uppercase tracking-[0.14em]">
+                <span className="text-[#F4F3EE]">DISPATCH TELEMETRY // BHOPAL</span>
+                <div className="flex items-center gap-5">
+                  <span className="text-[#FF4500]">{openCount} OPEN</span>
+                  <span className="text-[#F4F3EE]">{activeCount} ACTIVE</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#A1A1AA]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                    {closedCount} CLOSED
+                  </span>
+                </div>
+              </div>
+
               <GodsEyeMap
+                tall
                 tickets={filteredTickets}
                 selectedTicket={selectedTicket}
                 onSelectTicket={(t) => setSelectedTicketId(t.id)}
@@ -958,23 +973,23 @@ function UnifiedAppInner() {
 
         {/* ================= ROLE 3: FIELD WORKER ================= */}
         {role === "WORKER" && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="glass-panel flex flex-col overflow-hidden rounded-2xl lg:col-span-5">
-              <div className="border-b border-white/[0.1] p-6">
-                <div className="font-mono-sys text-xs uppercase tracking-[0.14em] text-[#F5C451]">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="border-b border-[rgba(244,243,238,0.16)] lg:col-span-5 lg:border-b-0 lg:border-r">
+              <div className="border-b border-[rgba(244,243,238,0.16)] p-6">
+                <div className="font-mono-sys text-xs uppercase tracking-[0.16em] text-[#FF4500]">
                   03 // FIELD CREW DISPATCH
                 </div>
-                <h2 className="font-display mt-1.5 text-2xl font-extrabold uppercase tracking-tight">
+                <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.03em]">
                   ASSIGNED WORK ORDERS
                 </h2>
               </div>
 
               {workerTickets.length === 0 ? (
-                <div className="font-mono-sys p-8 text-xs uppercase text-[#94A3B8]">
+                <div className="font-mono-sys p-8 text-xs uppercase text-[#A1A1AA]">
                   NO ASSIGNED TICKETS. SWITCH TO 02 COORDINATOR TO ASSIGN CREWS.
                 </div>
               ) : (
-                <div className="divide-y divide-white/[0.1]">
+                <div className="divide-y divide-[rgba(244,243,238,0.16)]">
                   {workerTickets.map((t) => {
                     const isResolved = t.status === "RESOLVED";
                     const isSelected = selectedTicket?.id === t.id;
@@ -984,29 +999,32 @@ function UnifiedAppInner() {
                         onClick={() => setSelectedTicketId(t.id)}
                         className={`p-6 transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-white/[0.08] border-l-4 border-l-[#F5C451]"
-                            : "hover:bg-white/[0.04]"
+                            ? "bg-[#141416] border-l-2 border-l-[#FF4500]"
+                            : "hover:bg-[#101012]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-mono-sys text-xs font-bold uppercase text-[#F4F1EA]">
+                          <span className="font-mono-sys text-xs uppercase text-[#F4F3EE]">
                             {t.id} // {t.assignedWorker || "CREW"}
                           </span>
                           <span
-                            className={`font-mono-sys rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                            className={`font-mono-sys inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
                               isResolved
-                                ? "bg-[#34D399]/15 text-[#34D399]"
-                                : "bg-[#F5C451]/15 text-[#F5C451]"
+                                ? "border border-[rgba(244,243,238,0.3)] bg-[#0A0A0A] text-[#F4F3EE]"
+                                : "bg-[#F4F3EE] text-[#0A0A0A]"
                             }`}
                           >
+                            {isResolved && (
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                            )}
                             {t.status}
                           </span>
                         </div>
 
-                        <h3 className="mt-2 text-base font-bold text-[#F4F1EA]">
+                        <h3 className="mt-2 text-base font-bold text-[#F4F3EE]">
                           {t.analysis.title}
                         </h3>
-                        <p className="font-mono-sys mt-1 text-xs text-[#94A3B8]">
+                        <p className="font-mono-sys mt-1 text-xs uppercase text-[#A1A1AA]">
                           {t.analysis.extractedLocationText}
                         </p>
 
@@ -1014,7 +1032,7 @@ function UnifiedAppInner() {
                           {t.analysis.requiredGear.map((g, i) => (
                             <span
                               key={i}
-                              className="font-mono-sys rounded-md border border-white/[0.16] bg-white/[0.04] px-2.5 py-1 text-[11px] text-[#E2E8F0]"
+                              className="font-mono-sys border border-[rgba(244,243,238,0.2)] px-2.5 py-1 text-[11px] uppercase text-[#F4F3EE]"
                             >
                               {g}
                             </span>
@@ -1027,7 +1045,7 @@ function UnifiedAppInner() {
                               e.stopPropagation();
                               markResolved(t.id);
                             }}
-                            className="font-mono-sys mt-5 w-full rounded-xl bg-[#F5C451] px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#081116] transition-colors hover:bg-[#2DD4BF] cursor-pointer"
+                            className="font-mono-sys mt-5 w-full bg-[#F4F3EE] px-4 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#FF4500] hover:text-white cursor-pointer"
                           >
                             MARK RESOLVED &amp; NOTIFY CITIZEN →
                           </button>
@@ -1039,7 +1057,7 @@ function UnifiedAppInner() {
               )}
             </div>
 
-            <div className="space-y-5 lg:col-span-7">
+            <div className="space-y-4 p-6 lg:col-span-7">
               <GodsEyeMap
                 tickets={workerTickets.length > 0 ? workerTickets : tickets}
                 selectedTicket={selectedTicket}
@@ -1048,17 +1066,19 @@ function UnifiedAppInner() {
               />
 
               {selectedTicket && (
-                <div className="rounded-2xl border border-white/15 bg-[#F4F1EA] p-6 text-[#081116]">
-                  <div className="font-mono-sys flex items-center justify-between text-xs font-bold uppercase text-[#0F766E]">
-                    <span>FIELD BRIEF // {selectedTicket.id}</span>
+                <div className="border border-[#0A0A0A]/20 bg-[#F4F3EE] p-6 text-[#0A0A0A]">
+                  <div className="font-mono-sys flex items-center justify-between text-xs font-semibold uppercase text-[#27272A]">
+                    <span className="text-[#FF4500]">
+                      FIELD BRIEF // {selectedTicket.id}
+                    </span>
                     <span>ETA {selectedTicket.analysis.estimatedFixMinutes} MIN</span>
                   </div>
-                  <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#081116]">
+                  <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#0A0A0A]">
                     {selectedTicket.rawDescription}
                   </p>
-                  <div className="font-mono-sys mt-3 text-xs font-bold uppercase text-[#334155]">
+                  <div className="font-mono-sys mt-3 text-xs font-medium uppercase text-[#3F3F46]">
                     {DEPARTMENT_META[selectedTicket.analysis.department].depotName} →{" "}
-                    <span className="text-[#081116]">
+                    <span className="font-semibold text-[#0A0A0A]">
                       {selectedTicket.analysis.extractedLocationText}
                     </span>
                   </div>
@@ -1090,7 +1110,7 @@ export default function UnifiedAppPage() {
   return (
     <Suspense
       fallback={
-        <div className="font-mono-sys flex min-h-screen items-center justify-center bg-[#081116] text-xs uppercase text-[#94A3B8]">
+        <div className="font-mono-sys flex min-h-screen items-center justify-center bg-[#0A0A0A] text-xs uppercase text-[#A1A1AA]">
           LOADING CURANCE COMMAND...
         </div>
       }

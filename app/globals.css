@@ -1,56 +1,24 @@
 @import "tailwindcss";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
-@view-transition {
-  navigation: auto;
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #081116;
-    color: #F4F1EA;
+    background-color: #0A0A0A;
+    color: #F4F3EE;
   }
   body {
-    background-color: #081116;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(45, 212, 191, 0.08), transparent 60%),
-      radial-gradient(ellipse 65% 45% at 85% 10%, rgba(245, 196, 81, 0.07), transparent 55%);
-    color: #F4F1EA;
-    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    background-color: #0A0A0A;
+    color: #F4F3EE;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 }
 
-.font-display {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-}
-
 .font-mono-sys {
-  font-family: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Frosted glassmorphism surface */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.045);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(244, 241, 234, 0.12);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-}
-
-.glass-panel-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    background-color 0.3s ease;
-}
-.glass-panel-hover:hover {
-  transform: translateY(-3px);
-  border-color: rgba(245, 196, 81, 0.4);
-  background: rgba(255, 255, 255, 0.07);
-}
-
-/* Kinetic marquee */
 @keyframes tickerScroll {
   0% {
     transform: translateX(0%);
@@ -63,27 +31,38 @@
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: tickerScroll 30s linear infinite;
+  animation: tickerScroll 28s linear infinite;
 }
 
 .animate-ticker:hover {
   animation-play-state: paused;
 }
 
-/* Smooth GPU page entrance */
-@keyframes fadeSlideIn {
-  from {
+@keyframes revealUp {
+  0% {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translateY(20px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translateY(0);
   }
 }
 
-.animate-page-in {
-  animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-reveal-1 {
+  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-reveal-2 {
+  opacity: 0;
+  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+.animate-reveal-3 {
+  opacity: 0;
+  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+}
+.animate-reveal-4 {
+  opacity: 0;
+  animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
 }
 
 ::-webkit-scrollbar {
@@ -91,12 +70,11 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #081116;
+  background: #0A0A0A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E323D;
-  border-radius: 9999px;
+  background: #2A2A28;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F5C451;
+  background: #FF4500;
 }
